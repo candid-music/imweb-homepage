@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>캔디드뮤직 Footer</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 62.5%; /* 1rem = 10px */
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 1.6rem;
+            line-height: 1.6;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: #000000;
+            color: #ffffff;
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Footer Top - Brand & SNS */
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .footer-brand {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-sns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .sns-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .sns-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .sns-link svg {
+            width: 20px;
+            height: 20px;
+            fill: #ffffff;
+        }
+
+        /* Footer Middle - Site Map */
+        .footer-middle {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 1.4rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .footer-links.sub-menu {
+            margin-left: 15px;
+            margin-top: 12px;
+        }
+
+        .footer-links.sub-menu li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links.sub-menu a {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Footer Bottom - Company Info */
+        .footer-bottom {
+            padding-top: 40px;
+        }
+
+        .company-info {
+            margin-bottom: 30px;
+        }
+
+        .company-info p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .company-info .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 8px;
+        }
+
+        .company-info .info-item {
+            position: relative;
+            padding-right: 20px;
+        }
+
+        .company-info .info-item:not(:last-child)::after {
+            content: '|';
+            position: absolute;
+            right: 8px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .copyright p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .footer {
+                padding: 60px 0 30px;
+            }
+
+            .footer-container {
+                padding: 0 20px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .footer-middle {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .company-info .info-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .company-info .info-item::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer {
+                padding: 50px 0 30px;
+            }
+
+            .footer-brand {
+                font-size: 2rem;
+            }
+
+            .footer-middle {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .footer-column h3 {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+
+            .company-info p {
+                font-size: 1.2rem;
+            }
+
+            .copyright p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Footer Top: Brand & SNS -->
+            <div class="footer-top">
+                <div class="footer-brand">캔디드뮤직</div>
+                <div class="footer-sns">
+                    <a href="#" class="sns-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.405a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="sns-link" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="sns-link" aria-label="Naver Blog">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16.273 12.845L7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer Middle: Site Map -->
+            <div class="footer-middle">
+                <div class="footer-column">
+                    <div>HOME</div>
+                    <ul class="footer-links">
+                        <li><a href="#">메인 페이지</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <div>ABOUT</div>
+                    <ul class="footer-links">
+                        <li><a href="#">회사 소개</a></li>
+                        <li><a href="#">연혁</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <div>MUSIC</div>
+                    <ul class="footer-links">
+                        <li><a href="#">음원 유통</a></li>
+                    </ul>
+                    <ul class="footer-links sub-menu">
+                        <li><a href="#">Sub Music 1</a></li>
+                        <li><a href="#">Sub Music 2</a></li>
+                        <li><a href="#">Sub Music 3</a></li>
+                        <li><a href="#">Sub Music 4</a></li>
+                        <li><a href="#">Sub Music 5</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <div>SHOP</div>
+                    <ul class="footer-links">
+                        <li><a href="#">스토어</a></li>
+                        <li><a href="#">굿즈</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom: Company Info -->
+            <div class="footer-bottom">
+                <div class="company-info">
+                    <p>대표이사: 조준상</p>
+                    <div class="info-row">
+                        <span class="info-item">사업자등록번호: 519-14-00802</span>
+                        <span class="info-item">통신판매번호: 2020-용인수지-0758</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-item">TEL: 032-612-7206</span>
+                        <span class="info-item">E-mail: candidmusic@naver.com</span>
+                    </div>
+                    <p>주소: 경기도 부천시 중동로254번길 90 6층</p>
+                </div>
+                <div class="copyright">
+                    <p>Copyright ⓒ 2022 캔디드뮤직 음원유통사 All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // SNS 링크 클릭 이벤트
+        document.querySelectorAll('.sns-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const label = this.getAttribute('aria-label');
+                console.log(`${label} 클릭됨`);
+                // 실제 SNS 링크로 연결하려면 여기에 URL 추가
+                // window.open('https://instagram.com/candidmusic', '_blank');
+            });
+        });
+
+        // 사이트맵 링크 클릭 이벤트
+        document.querySelectorAll('.footer-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const text = this.textContent;
+                console.log(`${text} 링크 클릭됨`);
+                // 실제 페이지로 이동하려면 여기에 로직 추가
+            });
+        });
+
+        // Footer 애니메이션 (옵션)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Footer 요소 관찰
+        const footer = document.querySelector('.footer');
+        if (footer) {
+            footer.style.opacity = '0';
+            footer.style.transform = 'translateY(20px)';
+            footer.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(footer);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,3752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+:root {
+  --font-main: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --c-txt: #333;
+  --c-txt-light: #666;
+  --c-dark: #1d1d1f;
+  --c-gray: #f5f5f7;
+  --c-bg-white: #ffffff;
+  --c-bg-gray: #fafbfc;
+  --c-white: #fff;
+  --c-black: #000;
+  --c-border: #e0e0e0;
+  --c-red: #ff3b30;
+  --c-gradient: linear-gradient(135deg, #e6e9ff 0%, #ffeefe 50%, #e7f6ff 100%);
+}
+
+/* ================== UNIFIED LAYOUT SYSTEM ================== */
+
+/* 통일된 섹션 래퍼 - 모든 섹션의 상하 패딩 관리 */
+.section-wrapper {
+  padding: 120px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 통일된 내부 컨테이너 - 모든 섹션의 max-width와 좌우 패딩 관리 */
+.section-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 태블릿 반응형 (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .section-wrapper {
+    padding: 90px 0;
+  }
+  .section-inner {
+    padding: 0 20px;
+  }
+}
+
+/* 모바일 반응형 (768px 이하) */
+@media (max-width: 768px) {
+  .section-wrapper {
+    padding: 80px 0;
+  }
+  .section-inner {
+    padding: 0 16px;
+  }
+  /* 모바일 오버스크롤 방지 */
+  html, body {
+    overscroll-behavior: none;
+    overflow-x: hidden;
+  }
+  .candid-scroll-widget {
+    overscroll-behavior: none;
+  }
+}
+
+/* 소형 모바일 반응형 (480px 이하) */
+@media (max-width: 480px) {
+  .section-wrapper {
+    padding: 60px 0;
+  }
+  .section-inner {
+    padding: 0 12px;
+  }
+  /* 소형 모바일 오버스크롤 방지 */
+  html, body {
+    overscroll-behavior: none;
+    overflow-x: hidden;
+  }
+  .candid-scroll-widget {
+    overscroll-behavior: none;
+  }
+}
+
+/* ================== NEW SECTIONS STYLES =================== */
+
+/* SYSTEM SECTION (WHAT'S DIFFERENT) */
+.system-section {
+  background: #ffffff;
+}
+
+/* Container styles moved to unified .section-inner class */
+
+.system-section .section-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-tag {
+  display: inline-block;
+  color: #ff4444;
+  font-size: 24px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.system-section .section-title {
+  display: block !important;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.system-section .section-subtitle {
+  font-size: 18px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.system-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  align-items: stretch;
+}
+
+/* Feature blocks in 2x2 grid */
+.feature-block {
+  background: #f8f9fa;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: none;
+  border: 1px solid #e9ecef;
+  transition: all 0.3s ease;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.feature-block:not(.text-block):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-color: #dee2e6;
+}
+
+/* Main text block (top-left) - Title Grid */
+.feature-block.text-block {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  padding: 20px 40px 20px 0;
+  justify-content: center;
+}
+
+.feature-block.text-block:hover {
+  transform: none;
+  box-shadow: none;
+  border: none;
+}
+
+.system-headline {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font-size: clamp(48px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  color: #000000;
+}
+
+.system-headline .headline-line {
+  display: block;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.section-description {
+  display: block !important;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #666;
+}
+
+/* Feature title and content */
+.feature-title {
+  display: block !important;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #000;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feature-list li {
+  font-size: 24px;
+  color: #495057;
+  padding-left: 24px;
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.feature-list li:before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #6c757d;
+  font-weight: 400;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+  color: #000000;
+  opacity: 0.8;
+}
+
+.feature-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.feature-icon i {
+  font-size: 48px;
+  color: #000000;
+  opacity: 0.8;
+}
+
+/* BUSINESS SECTION (OUR BUSINESS) */
+.business-section {
+  background: #fafbfc;
+}
+
+/* Container styles moved to unified .section-inner class */
+
+.business-section .section-header {
+  text-align: left;
+  margin-bottom: 48px;
+}
+
+.numbers-title,
+.section-title,
+.category-title {
+  display: block !important;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.business-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.business-left {
+  position: sticky;
+  top: 100px;
+}
+
+/* business-label removed - now part of menu */
+
+.business-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.business-menu-item {
+  padding: 18px 24px;
+  font-size: 40px;
+  font-weight: 700;
+  color: #333;
+  cursor: pointer;
+  border-radius: 0;
+  border-top: 1px solid #000;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+.business-menu-item:last-child {
+  border-bottom: 1px solid #000;
+}
+
+.business-menu-item:hover {
+  background: linear-gradient(90deg, #f32ea4, #f52727, #fa8942);
+  color: #fff;
+}
+
+.business-menu-item.active {
+  background: linear-gradient(90deg, #f32ea4, #f52727, #fa8942);
+  color: #fff;
+  font-weight: 700;
+}
+
+.business-menu-item:hover .menu-text {
+  transform: translateX(4px);
+}
+
+.business-menu-item.active .menu-text {
+  transform: translateX(4px);
+}
+
+/* Removed dot indicator */
+.business-menu-item .menu-text {
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.business-right {
+  height: 100%;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.business-content-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.business-content {
+  display: none;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  animation: fadeIn 0.5s ease;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.business-content.active {
+  display: flex;
+}
+
+.business-section .business-image {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f5f5f5;
+  flex: none;
+  box-sizing: border-box;
+}
+
+.business-section .business-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.business-text {
+  padding: 32px;
+  flex-shrink: 0;
+}
+
+.business-text h3,
+.business-content-title {
+  display: block !important;
+  font-size: 28px;
+  font-weight: 700;
+  color: #000;
+}
+
+.business-text p {
+  font-size: 24px;
+  color: #60636f;
+  line-height: 1.6;
+  margin: 0 !important; /* 브라우저 기본 margin 제거 */
+  padding: 0;
+  display: block;
+  word-break: keep-all; /* 한글 단어 단위 줄바꿈 */
+  word-wrap: break-word; /* 긴 단어 강제 줄바꿈 */
+  white-space: normal; /* 정상적인 줄바꿈 허용 */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet Responsive (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+  /* Padding now handled by .section-wrapper class */
+  .system-grid {
+    gap: 32px;
+  }
+  .feature-block {
+    padding: 32px;
+    min-height: 240px;
+  }
+  .feature-title {
+    font-size: 28px;
+  }
+  .feature-list li {
+    font-size: 24px;
+  }
+  .business-container {
+    gap: 40px;
+  }
+  .business-menu-item {
+    font-size: 32px;
+    padding: 16px 20px;
+  }
+  .business-text {
+    padding: 24px;
+  }
+  .business-content-title {
+    font-size: 24px;
+  }
+  .business-text p {
+    font-size: 20px;
+  }
+  .business-section .business-image {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* Mobile Responsive (max-width: 768px) */
+@media (max-width: 768px) {
+  /* Padding now handled by .section-wrapper class */
+  .system-section .section-header {
+    margin-bottom: 48px;
+  }
+  .section-tag {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .system-headline {
+    font-size: clamp(36px, 8vw, 48px);
+    margin-bottom: 16px;
+  }
+  .section-description {
+    font-size: 18px;
+  }
+  .system-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .feature-block {
+    padding: 28px;
+    min-height: auto;
+  }
+  .feature-block.text-block {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 0 20px 40px;
+    margin-bottom: 0;
+    background: transparent;
+    border: none;
+  }
+  .feature-icon {
+    margin-bottom: 16px;
+  }
+  .feature-icon i {
+    font-size: 36px;
+  }
+  .feature-title {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .feature-list li {
+    font-size: 18px;
+    margin-bottom: 8px;
+    padding-left: 20px;
+  }
+
+  /* Business Section Mobile - padding handled by .section-wrapper */
+  .business-section .section-header {
+    margin-bottom: 32px;
+  }
+  .business-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .business-left {
+    position: static;
+    width: 100%;
+    overflow: hidden;
+  }
+  .business-menu {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+  }
+  .business-menu-item {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 18px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    scroll-snap-align: center;
+    background-color: #f5f5f5;
+    min-width: 120px;
+    text-align: center;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .business-menu-item:not(.active):not(:hover) {
+    border-color: #ddd;
+    background-color: transparent;
+  }
+  .business-menu-item:last-child {
+    border: 1px solid transparent;
+    margin-right: 20px;
+  }
+  .business-menu-item:first-child {
+    margin-left: 0;
+  }
+  .business-menu-item:hover,
+  .business-menu-item.active {
+    border-color: transparent;
+  }
+  /* 스크롤바 숨기기 - 모든 브라우저 지원 */
+  .business-menu::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+  .business-menu {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+  }
+  .business-right {
+    border-radius: 16px;
+    width: 100%;
+    max-width: calc(100vw - 40px);
+  }
+  .business-section .business-image {
+    aspect-ratio: 1 / 1;
+    max-width: 100%;
+  }
+  .business-text {
+    padding: 20px;
+  }
+  .business-content-title {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .business-text p {
+    font-size: 16px;
+  }
+  /* All section padding now handled by .section-wrapper class */
+}
+
+/* rem 단위 통일 - 아임웹과 로컬 환경 동일하게 */
+html {
+  font-size: 62.5%; /* 1rem = 10px로 설정 (아임웹 기준과 동일) */
+  overscroll-behavior: none; /* 오버스크롤 비활성화 */
+  overflow-x: hidden;
+  height: 100%;
+}
+body {
+  font-family: var(--font-main);
+  font-size: 1.6rem; /* 16px - 기본 body 폰트 크기 명시 */
+  line-height: 1.6;
+  color: var(--c-txt);
+  background: var(
+    --c-bg-white
+  ) !important; /* styles.css의 검정 배경 덮어쓰기 */
+  margin: 0;
+  overscroll-behavior: none; /* 오버스크롤 비활성화 */
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+  height: 100%;
+}
+
+/* p 태그 기본 마진 리셋 */
+.candid-scroll-widget p {
+  margin-block-start: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+}
+
+/* 아임웹 위젯 컨테이너 - about 페이지용 오버라이드 */
+.candid-scroll-widget {
+  font-size: 1.6rem !important; /* 16px를 rem으로 변경 */
+  margin: 0;
+  padding: 0;
+  background: var(--c-bg-white) !important; /* 흰색 배경으로 오버라이드 */
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  /* 스크롤 제어 */
+  overflow-x: hidden;
+  overflow-y: auto; /* visible에서 auto로 변경 */
+  overscroll-behavior: none; /* 오버스크롤 비활성화 */
+  /* 모바일 스크롤 안정화 */
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y pinch-zoom;
+  position: relative;
+}
+/* Base container styles moved to unified .section-inner class */
+.section-title {
+  margin-bottom: 14px;
+  color: var(--c-dark);
+  font: 500 24px/1.25 !important;
+  text-align: center;
+}
+.section-title.tight {
+  margin-bottom: 16px !important;
+}
+.section-subtitle {
+  text-align: center;
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 60px;
+}
+
+/* ───── Hero Section ───── */
+/* Hero 섹션 기본 레이아웃 */
+#hero {
+  position: relative;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 200, 240, 0.4) 0%,
+    rgba(200, 180, 255, 0.4) 50%,
+    rgba(150, 240, 250, 0.4) 100%
+  );
+}
+
+/* Hero 캔버스 배경 - 불투명도와 블렌드 모드 조정 */
+#hero-neon-canvas {
+  position: absolute !important; /* fixed에서 absolute로 변경 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* -1에서 1로 변경 */
+  mix-blend-mode: normal;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* 1. 배경에 추가 블러 레이어 */
+#hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit; /* 기존 캔버스 컬러 그대로 */
+  filter: blur(60px) saturate(120%);
+  z-index: 0; /* 캔버스 위, 텍스트 아래 */
+  mix-blend-mode: overlay; /* 색 섞임 자연스럽게 */
+}
+
+/* 기존 #hero-neon-canvas 뒤에 흰 그라데이션 오버레이 */
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 1) 100%
+  );
+  pointer-events: none;
+  z-index: 2; /* 캔버스 위, 텍스트 아래 */
+}
+
+/* Hero 콘텐츠 컨테이너 */
+.hero-content {
+  position: relative;
+  z-index: 3; /* 그라데이션 위 */
+  color: #000;
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* Hero 제목 */
+.hero-content h1,
+.hero-title {
+  display: block !important;
+  font-size: clamp(3.2rem, 6vw, 5.6rem);
+  font-weight: 900;
+  margin-bottom: 24px;
+  letter-spacing: -1px;
+  color: #000;
+  text-shadow: none; /* 필요 시 제거 */
+  line-height: 1.2;
+}
+
+/* Hero 설명 */
+.hero-content p {
+  opacity: 0.9;
+  margin: 0 auto;
+  margin-top: 2.4rem;
+  color: rgba(0, 0, 0, 0.55);
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+  font-weight: 400;
+  text-shadow: none; /* 필요 시 제거 */
+  line-height: 1.5;
+}
+
+/* 스크롤 인디케이터 */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  animation: bounce 2s infinite;
+}
+
+.scroll-indicator::after {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 50px;
+  border: 2px solid rgba(0, 0, 0, 0.5);
+  border-radius: 25px;
+  position: relative;
+}
+
+.scroll-indicator::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: #000;
+  border-radius: 50%;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scroll-wheel 2s infinite;
+}
+
+/* 애니메이션 */
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@keyframes scroll-wheel {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  #hero {
+    height: calc(100vh - 48px);
+  }
+  .hero-content h1,
+  .hero-title {
+    font-size: 3.2rem;
+  }
+
+  .hero-content p {
+    font-size: 1.6rem;
+  }
+}
+
+/* ── Numbers Section : 심플 통계형 ───────────────────────── */
+.numbers-section {
+  background: var(--c-bg-white); /* 흰색 배경 */
+  text-align: center;
+  margin-bottom: -1px; /* 서브픽셀 갭 방지 */
+}
+
+.numbers-title {
+  font: 400 40px/1.25 "Song Myung", -apple-system, BlinkMacSystemFont, serif !important;
+  letter-spacing: -0.5px;
+  color: #000;
+  margin-bottom: 12px;
+}
+
+.numbers-subtitle {
+  font: 400 18px/1.5 "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: #666;
+  margin-bottom: 80px;
+}
+
+/* 4등분 레이아웃 */
+.numbers-grid {
+  display: flex;
+  justify-content: center;
+  gap: 80px; /* 칸 간격 */
+  flex-wrap: wrap; /* 태블릿 이하 자동 줄바꿈 */
+}
+
+/* 개별 항목 */
+.number-item {
+  min-width: 220px;
+  width: 220px;
+  text-align: center;
+}
+
+.number-label {
+  font: 600 18px/1 "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #ff5d5d; /* 붉은 포인트 */
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.number-value {
+  font: 800 48px/1.2 "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #000;
+  letter-spacing: -1px;
+  display: block;
+  min-width: 100%;
+  text-align: center;
+  height: auto;
+  white-space: nowrap;
+}
+
+/* 모바일 폰트 축소 */
+@media (max-width: 768px) {
+  .numbers-grid {
+    gap: 40px;
+  }
+  .number-item {
+    width: 160px;
+    min-width: 160px;
+  }
+  .number-value {
+    font-size: 32px;
+    height: auto;
+  }
+  .number-label {
+    font-size: 16px;
+  }
+}
+
+/* Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+  /* Padding now handled by .section-wrapper class */
+  .section-tag {
+    font-size: 16px;
+  }
+  .system-headline {
+    font-size: 32px;
+  }
+  .section-description {
+    font-size: 16px;
+  }
+  .feature-block.text-block {
+    padding: 0 16px 32px;
+    align-items: center;
+    text-align: center;
+  }
+  .feature-block {
+    padding: 20px;
+  }
+  .feature-icon i {
+    font-size: 32px;
+  }
+  .feature-title {
+    font-size: 20px;
+  }
+  .feature-list li {
+    font-size: 16px;
+  }
+
+  /* Business Section Small Mobile - padding handled by .section-wrapper */
+  .business-menu-item {
+    font-size: 16px;
+    padding: 8px 12px;
+  }
+  .business-text {
+    padding: 16px;
+  }
+  .business-content-title {
+    font-size: 20px;
+  }
+  .business-text p {
+    font-size: 14px;
+  }
+  .business-section .business-image {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Numbers Section Small Mobile - padding handled by .section-wrapper */
+  .number-item {
+    width: 45%;
+    min-width: 140px;
+  }
+  .number-value {
+    font-size: 28px;
+  }
+  .numbers-grid {
+    gap: 20px;
+  }
+  /* All section padding now handled by .section-wrapper class */
+}
+
+/* ───── Identity Section ───── */
+#identity-section {
+  background: var(--c-bg-white);
+}
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ─── 카드 기본 ─── */
+.identity-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  padding: 64px 32px 32px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.identity-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+.identity-card:nth-child(even) {
+  transform: translateX(20px);
+}
+.identity-card.visible {
+  opacity: 1;
+  transform: translateX(0) translateY(0);
+}
+
+/* ─── 아이콘 래퍼 ─── */
+.icon-wrapper {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at top left,
+    rgba(255, 125, 125, 0.4),
+    rgba(163, 175, 255, 0.4)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.6),
+    0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+.identity-card:hover .icon-wrapper {
+  transform: scale(1.05) rotate(3deg);
+}
+
+/* ─── 타이틀 ─── */
+.identity-card h3 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--c-dark);
+}
+
+/* ─── 상세 박스 ─── */
+.detail {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 32px;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.identity-card:hover .detail {
+  transform: translateY(0);
+  opacity: 1;
+}
+.detail p {
+  margin: 0;
+  word-break: keep-all;
+  /* 불필요한 강제 줄바꿈 방지 */
+}
+
+/* ─── 반응형 조정 ─── */
+@media (max-width: 768px) {
+  .identity-card {
+    padding: 48px 20px 20px;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 24px; /* 필요에 따라 여백 조정 */
+    overflow: hidden;
+  }
+  .icon-wrapper {
+    width: 100px;
+    height: 100px;
+    font-size: 3.5rem;
+    margin-bottom: 16px; /* 아이콘-제목 간격 */
+  }
+
+  /* 제목+상세를 감싸는 컨테이너 (h3 + detail) */
+  .identity-card > .icon-wrapper + * {
+    flex: 1; /* 남은 공간 모두 차지 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .identity-card h3 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.3;
+    color: #1d1d1f;
+    text-align: center !important;
+  }
+
+  /* 상세 박스(호버시 등장)도 텍스트 좌측 정렬로 */
+  .identity-card .detail {
+    text-align: left;
+    font-size: 1.4rem;
+    text-align: center !important;
+    position: static !important; /* 절대 위치 해제 */
+    transform: none !important; /* 슬라이드 애니메이션 해제 */
+    opacity: 1 !important; /* 항상 보이기 */
+    background: transparent; /* 배경 투명 */
+    backdrop-filter: none; /* 블러 해제 */
+    box-shadow: none; /* 그림자 해제 */
+    padding: 0; /* 여백 초기화 */
+    margin-top: 12px; /* 제목과 간격 */
+  }
+
+  .detail {
+    position: static;
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    padding: 16px 0 0;
+  }
+}
+
+/* Service 섹션 - 12컬럼 교차 레이아웃 */
+.service-section {
+  position: relative;
+  background: var(--c-bg-gray);
+  color: #000;
+  overflow: hidden;
+  z-index: 5;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.service-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* 서비스 밴드 공통 스타일 - 배경 애니메이션 제거 */
+.service-band {
+  position: relative;
+  margin-bottom: clamp(32px, 5vh, 60px); /* 섹션 간격 추가 */
+  /* 배경은 애니메이션 없이 항상 표시 */
+  border: none !important;
+}
+
+/* 내부 콘텐츠 애니메이션용 래퍼 */
+.service-band .content-wrapper {
+  opacity: 0;
+  transform: translate3d(0, 60px, 0);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+}
+
+.service-band.visible .content-wrapper {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 12컬럼 그리드 시스템 */
+.band-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  max-width: 100%;
+}
+
+/* 공통 요소 스타일 */
+.copy-block {
+  margin-bottom: 16px;
+  z-index: 10;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.service-band.visible .copy-block {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+.service-tag {
+  display: inline-block;
+  font-size: clamp(18px, 2vw, 24px);
+  color: #ff4444;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+
+.service-headline {
+  font-size: clamp(28px, 5vw, 56px) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.01em !important;
+  color: #000 !important;
+  margin: 0 !important;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif !important;
+  overflow: hidden !important;
+}
+
+.service-band .headline-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.service-band.visible .headline-line:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.service-band.visible .headline-line:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+/* 서비스 리스트 공통 스타일 */
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10;
+}
+
+.list-item {
+  position: relative;
+  padding: 32px 48px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.service-band.visible .list-a .list-item:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
+
+.service-band.visible .list-a .list-item:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.5s;
+}
+
+.service-band.visible .list-b .list-item:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.7s;
+}
+
+.service-band.visible .list-b .list-item:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.8s;
+}
+
+.list-item.visible:hover {
+  transform: translateY(-6px);
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.list-item.visible:hover .item-arrow {
+  transform: translateX(4px);
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.list-item.visible:hover .item-title {
+  color: #000;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.item-title {
+  font-size: clamp(24px, 3.5vw, 36px) !important;
+  font-weight: 700 !important;
+  color: #000 !important;
+  margin: 0 0 12px 0 !important;
+  line-height: 1.2 !important;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif !important;
+  white-space: nowrap !important;
+}
+
+.item-description {
+  font-size: clamp(20px, 2.5vw, 28px) !important;
+  color: rgba(0, 0, 0, 0.8) !important;
+  margin: 0 !important;
+  line-height: 1.5 !important;
+  max-width: 100% !important;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif !important;
+  white-space: normal !important;
+}
+
+.item-arrow {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: clamp(20px, 2vw, 24px);
+  color: rgba(0, 0, 0, 0.6);
+  transition: all 150ms ease-out;
+  pointer-events: none;
+}
+
+/* 서비스 이미지 공통 스타일 */
+.service-image {
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.02);
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+  cursor: pointer;
+  position: relative;
+}
+
+.service-image::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    -98deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.1) 40%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  opacity: 0;
+  transition: all 0.3s ease-out;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+}
+
+/* Band 1 - Music 좌우 번갈아 배치 레이아웃 */
+.music-band .image-a {
+  display: none; /* 기존 이미지 숨김 */
+}
+
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+  cursor: pointer;
+}
+
+.service-row.reverse .service-item.text-item {
+  order: 2;
+}
+
+.service-row.reverse .service-item.image-item {
+  order: 1;
+}
+
+.service-item {
+  flex: 1;
+}
+
+.service-item.text-item {
+  flex: 1.2;
+}
+
+.service-item.image-item {
+  flex: 1;
+}
+
+.service-item .service-image {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 450px;
+}
+
+.service-item .service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-band.visible .service-row {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-band.visible .service-row .list-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-band.visible .service-row:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.service-band.visible .service-row:nth-child(3) {
+  transition-delay: 0.2s;
+}
+.service-band.visible .service-row:nth-child(4) {
+  transition-delay: 0.3s;
+}
+.service-band.visible .service-row:nth-child(5) {
+  transition-delay: 0.4s;
+}
+
+/* ── Shop Band Specific ────────────────────── */
+.shop-band {
+  background: #f9f9f9;
+}
+
+.shop-description {
+  font: 400 18px/1.8 "Pretendard", sans-serif;
+  color: #666;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  max-width: 800px;
+}
+
+.shop-grid-horizontal {
+  display: flex;
+  gap: 30px;
+  justify-content: space-between;
+  margin: 60px 0;
+  padding: 0;
+}
+
+.shop-product-item {
+  flex: 0 0 200px;
+  text-align: center;
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.6s ease;
+}
+
+.shop-product-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.shop-product-image {
+  width: 200px;
+  height: 200px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.shop-product-item:hover .shop-product-image {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.shop-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shop-product-info {
+  padding: 0 8px;
+}
+
+.shop-product-brand {
+  font: 500 13px/1.4 "Pretendard", sans-serif;
+  color: #999;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.shop-product-title {
+  font: 600 16px/1.4 "Pretendard", sans-serif;
+  color: #111;
+  margin-bottom: 8px;
+  min-height: 45px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.shop-product-price {
+  font: 700 18px/1 "Pretendard", sans-serif;
+  color: #ff4545;
+}
+
+.shop-cta {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.shop-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 32px;
+  background: #ff4545;
+  color: white;
+  font: 600 16px/1 "Pretendard", sans-serif;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.shop-button:hover {
+  background: #e63636;
+  transform: translateX(5px);
+}
+
+.shop-button span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.shop-button:hover span {
+  transform: translateX(5px);
+}
+
+/* 콘텐츠 섹션 기본 */
+.section-container {
+  display: flex;
+  min-height: 70vh;
+  position: relative;
+  overflow: visible;
+}
+
+.section-container::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1200px;
+  max-width: calc(100% - 80px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.section-container {
+  opacity: 0;
+  transform: translate3d(0, 60px, 0);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+}
+
+.section-container.animate-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 개별 요소 애니메이션 */
+.text-box,
+.image-container {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-container.animate-in .text-box {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.section-container.animate-in .image-container {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 텍스트 요소들 순차 애니메이션 */
+.text-box h2,
+.text-box p,
+.text-box .button-container {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-container.animate-in .text-box h2 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-container.animate-in .text-box p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-container.animate-in .text-box .button-container {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 전체 섹션 애니메이션 */
+.about-animation-container,
+.service-section,
+.candid-footer {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.about-animation-container.animate-in,
+.service-section.animate-in,
+.candid-footer.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 개별 요소 페이드인 업 애니메이션 */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.fade-in-up.fade-in-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 서비스 섹션 내부 요소들 */
+.service-section .list-item,
+.service-section .shop-item,
+.service-section .business-item {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.service-section.animate-in .list-item.fade-in-up,
+.service-section.animate-in .shop-item.fade-in-up,
+.service-section.animate-in .business-item.fade-in-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* visible 클래스 기반 애니메이션 */
+.shop-item.visible,
+.business-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.list-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.copy-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-band .headline-line.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 매거진 섹션 - 전체 배경 래퍼 */
+.magazine-section-wrapper {
+  background: var(--c-bg-gray);
+  width: 100%;
+}
+
+/* 매거진 섹션 */
+.magazine-section {
+  flex-direction: row;
+  align-items: center;
+  gap: 60px;
+}
+
+.magazine-section .text-box {
+  flex: 1;
+  text-align: left;
+  max-width: 500px;
+}
+
+.magazine-section .text-box h2,
+.magazine-section .text-box p,
+.magazine-section .text-box .button-container {
+  text-align: left !important;
+}
+
+.magazine-section .image-container {
+  flex: 1;
+  text-align: right;
+}
+
+.magazine-text {
+  flex: 1;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.magazine-text h2 {
+  font-size: clamp(32px, 5vw, 48px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 2rem !important;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif !important;
+}
+
+.magazine-text h2 .bold {
+  font-weight: 700 !important;
+}
+
+.magazine-subtitle {
+  font-size: clamp(18px, 2.5vw, 24px) !important;
+  color: #666 !important;
+  margin-bottom: 2rem !important;
+  line-height: 1.6 !important;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif !important;
+}
+
+.red-button {
+  background: #ff4757 !important;
+  color: #fff !important;
+  padding: 12px 30px !important;
+  border-radius: 6px !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  display: inline-block !important;
+  transition: all 0.3s ease !important;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif !important;
+}
+
+.red-button:hover {
+  background: #ff3742 !important;
+  transform: translateY(-2px) !important;
+  color: #fff !important;
+}
+
+.magazine-image {
+  flex: 1;
+  max-width: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+}
+
+.magazine-image img {
+  width: 225%;
+  max-width: none;
+  height: auto;
+  border-radius: 15px;
+  transform: translateX(2%);
+}
+
+/* 리릭 숏폼 섹션 - 전체 배경 래퍼 */
+.lyric-section-wrapper {
+  background: var(--c-bg-gray);
+  width: 100%;
+}
+
+/* 리릭 숏폼 섹션 */
+.lyric-section {
+  color: #000;
+  flex-direction: row;
+  align-items: center;
+  gap: 60px;
+}
+
+.lyric-section .image-container {
+  flex: 1;
+  text-align: left;
+}
+
+.lyric-section .text-box {
+  flex: 1;
+  text-align: right;
+  max-width: 500px;
+  margin-left: auto;
+}
+
+.lyric-section .text-box h2,
+.lyric-section .text-box p,
+.lyric-section .text-box .button-container {
+  text-align: right !important;
+}
+
+/* 데스크톱에서만 좌우 정렬 강제 적용 */
+@media (min-width: 769px) {
+  .section-container.magazine-section .text-box h2,
+  .section-container.magazine-section .text-box p,
+  .section-container.magazine-section .text-box .magazine-subtitle,
+  .section-container.magazine-section .text-box .button-container {
+    text-align: left !important;
+  }
+
+  .section-container.lyric-section .text-box h2,
+  .section-container.lyric-section .text-box p,
+  .section-container.lyric-section .text-box .button-container {
+    text-align: right !important;
+  }
+
+  /* 컨테이너 자체도 좌우 정렬 */
+  .magazine-section .text-box.magazine-text,
+  .magazine-section .magazine-text {
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+
+  .lyric-section .text-box.lyric-text,
+  .lyric-section .lyric-text {
+    text-align: right !important;
+    align-items: flex-end !important;
+  }
+
+  /* 매거진 텍스트 강제 왼쪽 정렬 */
+  .magazine-text h2,
+  .magazine-text p,
+  .magazine-text .magazine-subtitle,
+  .magazine-text .button-container {
+    text-align: left !important;
+  }
+
+  /* 리릭 텍스트 강제 오른쪽 정렬 */
+  .lyric-text h2,
+  .lyric-text p,
+  .lyric-text .button-container {
+    text-align: right !important;
+  }
+}
+
+.lyric-text {
+  flex: 1;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+}
+
+.lyric-text h2 {
+  font-size: clamp(32px, 5vw, 48px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 2rem !important;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif !important;
+}
+
+.lyric-text h2 .bold {
+  font-weight: 700 !important;
+}
+
+.lyric-text p {
+  font-size: clamp(18px, 2.5vw, 24px) !important;
+  line-height: 1.6 !important;
+  margin-bottom: 2rem !important;
+  color: #666 !important;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif !important;
+}
+
+.lyric-image {
+  flex: 1;
+  max-width: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.lyric-image img {
+  width: 225%;
+  max-width: none;
+  height: auto;
+  border-radius: 15px;
+  transform: translateX(-2%);
+}
+
+.background-gradient {
+  display: none;
+}
+
+/* 브레이크포인트: 981–1279px */
+@media (max-width: 1279px) and (min-width: 981px) {
+  .band-grid {
+    gap: clamp(12px, 2vw, 24px);
+  }
+
+  .service-image {
+    border-radius: 20px;
+  }
+
+  .music-band .image-a {
+    height: clamp(220px, 22vh, 300px);
+  }
+
+  .music-band .image-b {
+    height: clamp(320px, 35vh, 450px);
+  }
+
+  .shop-grid {
+    gap: 24px;
+  }
+}
+
+/* 브레이크포인트: ≤980px (모바일 스택) */
+@media (max-width: 980px) {
+  .service-container {
+    padding: 0 clamp(16px, 4vw, 32px);
+  }
+
+  .service-band {
+    /* Padding handled by .section-wrapper */
+    margin-bottom: clamp(32px, 6vh, 64px);
+  }
+
+  /* music-band와 shop-band는 연결된 배경이므로 margin 제거 */
+  .music-band,
+  .shop-band {
+    margin-bottom: 0;
+  }
+
+  /* 모바일에서 서브픽셀 렌더링 문제 해결 */
+  .music-band,
+  .shop-band,
+  .business-band {
+    transform: translateY(-0.5px); /* 추가 보정 */
+  }
+
+  .service-band:last-child {
+    margin-bottom: 0;
+  }
+
+  .band-grid {
+    display: block;
+    gap: 0;
+  }
+
+  .service-row {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  .service-row.reverse {
+    flex-direction: column !important;
+  }
+  .service-row.reverse .service-item.text-item {
+    order: unset !important;
+  }
+  .service-row.reverse .service-item.image-item {
+    order: unset !important;
+  }
+
+  .service-item.text-item,
+  .service-item.image-item {
+    max-width: 100% !important;
+  }
+
+  .service-item .service-image {
+    height: 220px !important;
+  }
+
+  .copy-block {
+    margin-bottom: clamp(32px, 6vh, 48px);
+    text-align: center;
+  }
+
+  .service-headline {
+    font-size: clamp(32px, 7vw, 48px) !important;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .service-tag {
+    display: block;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  /* 모바일에서 이미지와 리스트를 깔끔하게 배치 */
+  .service-list {
+    margin-bottom: clamp(24px, 5vh, 40px);
+  }
+
+  .service-image {
+    margin-bottom: clamp(24px, 5vh, 40px);
+    height: clamp(200px, 30vh, 280px) !important;
+    border-radius: 16px;
+  }
+
+  .service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  .list-item {
+    padding: 32px;
+    margin-bottom: clamp(12px, 2vh, 20px);
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .item-description {
+    max-width: none;
+    margin-top: 8px;
+  }
+
+  .item-title {
+    font-size: clamp(22px, 4.5vw, 28px) !important;
+  }
+
+  .item-description {
+    font-size: clamp(16px, 3.5vw, 20px) !important;
+  }
+
+  /* 모바일에서 순서 정리 */
+  .music-band .copy-block {
+    order: 1;
+  }
+  .music-band .list-a {
+    order: 2;
+  }
+  .music-band .image-a {
+    order: 3;
+  }
+  .music-band .list-b {
+    order: 4;
+  }
+  .music-band .image-b {
+    order: 5;
+  }
+
+  .shop-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .shop-grid-horizontal {
+    gap: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 20px;
+    margin: 40px -20px;
+  }
+
+  .shop-grid-horizontal::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shop-product-item {
+    flex: 0 0 150px;
+  }
+
+  .shop-product-image {
+    width: 150px;
+    height: 150px;
+  }
+
+  .shop-product-brand {
+    font-size: 11px;
+  }
+
+  .shop-product-title {
+    font-size: 13px;
+  }
+
+  .shop-product-price {
+    font-size: 15px;
+  }
+
+  .shop-button {
+    padding: 14px 28px;
+    font-size: 15px;
+  }
+
+  .business-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .business-item {
+    aspect-ratio: 4/3;
+    box-shadow: inset 6px 6px 12px rgba(0, 0, 0, 0.15),
+      inset -6px -6px 12px rgba(74, 144, 226, 0.03),
+      0 3px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .business-content {
+    padding: 20px;
+  }
+
+  .business-title {
+    font-size: clamp(18px, 4vw, 24px);
+  }
+}
+
+/* 접근성 및 모션 감소 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* 포커스 및 클릭 스타일 */
+.list-item:focus {
+  outline: 2px solid rgba(0, 0, 0, 0.5);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.list-item.clicked {
+  transform: translateY(-2px) scale(0.98);
+  background: rgba(0, 0, 0, 0.05);
+  padding: 12px;
+  margin: -12px -12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.list-item.clicked .item-arrow {
+  transform: translateX(8px);
+  color: #000;
+}
+
+/* 모바일 최적화 */
+@media (hover: none) and (pointer: coarse) {
+  .list-item:hover {
+    transform: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .list-item:hover .item-arrow {
+    transform: translateX(2px);
+    color: rgba(0, 0, 0, 0.8);
+  }
+
+  .list-item:hover .item-title {
+    color: #000;
+    text-shadow: none;
+  }
+}
+
+/* 모바일 최적화 - Service 섹션 추가 정리 */
+@media (max-width: 768px) {
+  .service-container {
+    padding: 0 clamp(12px, 3vw, 24px);
+  }
+
+  .service-band {
+    /* Padding handled by .section-wrapper */
+    margin-bottom: clamp(24px, 4vh, 48px);
+  }
+
+  .service-headline {
+    font-size: clamp(28px, 6vw, 40px) !important;
+    line-height: 1.2;
+  }
+
+  .service-tag {
+    font-size: clamp(16px, 3vw, 20px);
+  }
+
+  .list-item {
+    padding: clamp(12px, 2.5vh, 20px);
+    margin-bottom: clamp(8px, 1.5vh, 16px);
+  }
+
+  .item-title {
+    font-size: clamp(20px, 4vw, 26px) !important;
+    margin-bottom: 6px !important;
+  }
+
+  .item-description {
+    font-size: clamp(15px, 3vw, 18px) !important;
+    line-height: 1.4 !important;
+  }
+
+  .service-image {
+    height: clamp(180px, 25vh, 240px) !important;
+    margin-bottom: clamp(20px, 4vh, 32px);
+  }
+
+  .section-container {
+    flex-direction: column;
+    min-height: auto;
+    padding: 100px 20px;
+  }
+
+  /* 모바일에서 중복 패딩 제거 */
+  .section-container.container-1200 {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .magazine-text,
+  .lyric-text {
+    max-width: 100%;
+    padding: 0 20px;
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  /* 모바일에서 모든 텍스트 요소 가운데 정렬 강제 */
+  .magazine-section .magazine-text h2,
+  .magazine-section .magazine-text p,
+  .magazine-section .magazine-text .magazine-subtitle,
+  .magazine-section .magazine-text .button-container,
+  .lyric-section .lyric-text h2,
+  .lyric-section .lyric-text p,
+  .lyric-section .lyric-text .button-container {
+    text-align: center !important;
+  }
+
+  /* 모바일에서 컨테이너도 가운데 정렬 */
+  .magazine-section .text-box.magazine-text,
+  .magazine-section .magazine-text,
+  .lyric-section .text-box.lyric-text,
+  .lyric-section .lyric-text {
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  /* 모바일에서 콘텐츠 섹션 중앙 정렬 */
+  .magazine-section,
+  .lyric-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .magazine-section .text-box,
+  .lyric-section .text-box,
+  .magazine-section .image-container,
+  .lyric-section .image-container {
+    text-align: center;
+    margin: 0 auto;
+    margin-bottom: 40px;
+  }
+
+  /* 모바일에서 text-box 내부 요소들도 중앙 정렬 */
+  .magazine-section .text-box h2,
+  .magazine-section .text-box p,
+  .magazine-section .text-box .button-container,
+  .lyric-section .text-box h2,
+  .lyric-section .text-box p,
+  .lyric-section .text-box .button-container {
+    text-align: center;
+  }
+
+  .magazine-image,
+  .lyric-image {
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .lyric-section {
+    flex-direction: column;
+  }
+
+  .lyric-image {
+    order: unset;
+  }
+}
+
+/* ───── History Timeline Section ───── */
+#history-timeline {
+  background: var(--c-bg-gray);
+}
+/* Container styles moved to unified .section-inner class */
+
+/* 섹션 제목 */
+#history-timeline .section-title {
+  text-align: center;
+  margin-bottom: 8px;
+  color: var(--c-dark);
+}
+
+/* 연도별 그룹 전체 */
+#history-timeline .timeline-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 800px;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#history-timeline .timeline-list.expanded {
+  max-height: 5000px;
+}
+
+/* 연혁 더 보기 버튼 */
+#history-timeline .timeline-toggle {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 150px;
+  padding-bottom: 24px;
+  background: linear-gradient(to top, #fafbfc 0%, rgba(250,251,252,0.5) 50%, transparent 100%);
+  border: none;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 10;
+  margin-top: -100px;
+}
+
+#history-timeline .timeline-toggle:hover {
+  color: #333;
+}
+
+#history-timeline .timeline-toggle i {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+#history-timeline .timeline-toggle.expanded {
+  background: transparent;
+  height: auto;
+  margin-top: 0;
+  padding: 24px 0;
+  align-items: center;
+}
+
+/* 한 해 묶음 */
+#history-timeline .timeline-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+/* 좌측 연도 */
+#history-timeline .timeline-year {
+  width: 160px;
+  font-size: 6rem; /* 크게 조정 */
+  font-weight: 900;
+  color: var(--c-dark);
+  text-align: right;
+  padding-top: 32px;
+  padding-right: 32px;
+  line-height: 1;
+}
+
+/* 우측 이벤트 리스트 */
+#history-timeline .timeline-events {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 32px 0;
+  position: relative;
+  padding-left: 40px; /* 원 위치 만큼 여백 */
+}
+
+#history-timeline .timeline-events::before {
+  content: "";
+  position: absolute;
+  left: 18px; /* 원 중앙에 맞춘 값 */
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--c-red);
+}
+
+/* 개별 이벤트 항목 */
+#history-timeline .timeline-events li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 32px; /* 기존 간격 유지 */
+}
+
+/* 이벤트 앞 원 */
+#history-timeline .timeline-events li::before {
+  content: "";
+  position: absolute;
+  left: -27px; /* 세로선과 만나는 지점 */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  background: var(--c-white);
+  border: 2px solid var(--c-red);
+  border-radius: 50%;
+  box-sizing: border-box;
+  z-index: 3;
+}
+
+/* 월(또는 월 범위) */
+#history-timeline .event-month {
+  flex: 0 0 80px; /* 공간 확보 */
+  font-size: 4rem; /* 크게 조정 */
+  font-weight: 700;
+  color: var(--c-red);
+  text-align: left;
+  margin-right: 16px;
+  position: relative;
+  z-index: 3;
+}
+
+/* 이벤트 상세 컨텐츠 */
+#history-timeline .event-content {
+  flex: 1;
+  padding-left: 16px;
+}
+
+/* 이벤트 제목 */
+#history-timeline .event-content h3,
+.timeline-title {
+  display: block !important;
+  margin: 0;
+  font-size: 3.6rem; /* 크게 조정 */
+  font-weight: 700;
+  color: var(--c-dark);
+  line-height: 1.3;
+}
+
+/* 이벤트 설명 */
+#history-timeline .event-content p {
+  margin: 8px 0 0;
+  font-size: 1.8rem; /* 크게 조정 */
+  color: #666;
+  line-height: 1.4;
+}
+
+#history-timeline .event-content p a {
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+/* 반응형 조정 */
+@media (max-width: 768px) {
+  #history-timeline .timeline-group {
+    flex-direction: column;
+    gap: 24px;
+  }
+  #history-timeline .timeline-year {
+    flex: none;
+    text-align: left;
+    padding-right: 0;
+    margin-bottom: 16px;
+    font-size: 4rem; /* 모바일용 */
+  }
+  #history-timeline .timeline-events li {
+    flex-direction: column;
+    align-items: flex-start; /* 좌측 정렬 */
+    margin-bottom: 24px;
+  }
+  #history-timeline .event-month {
+    flex: none;
+    font-size: 2.4rem; /* 모바일용 */
+    margin-right: 0;
+    margin-bottom: 8px;
+    text-align: left; /* 좌측 정렬 */
+  }
+  #history-timeline .event-content {
+    padding-left: 0;
+    text-align: left; /* 좌측 정렬 */
+  }
+  #history-timeline .event-content h3,
+  .timeline-title {
+    font-size: 2.4rem; /* 모바일용 */
+  }
+  #history-timeline .event-content p {
+    font-size: 1.4rem; /* 모바일용 */
+  }
+}
+
+/* ───── Partners ───── */
+.partners-full {
+  background: var(--c-bg-white);
+}
+/* Container styles moved to unified .section-inner class */
+
+/* 카테고리별 간격 늘리기 */
+.partner-category {
+  margin-top: 80px;
+}
+
+/* 카테고리 타이틀 (더 작고 굵게) */
+.category-title {
+  text-align: center;
+  font-size: 2.3rem !important; /* 기존 1.5rem → 1.25rem */
+  font-weight: 300 !important;
+  color: var(--c-dark);
+  margin-bottom: 20px; /* 간격 약간 줄임 */
+}
+
+/* Partners 섹션 서브타이틀 */
+.partners-subtitle {
+  text-align: center;
+  font-size: 2.5rem !important; /* 약간 작게 */
+  font-weight: 500 !important;
+  color: #666;
+  margin-top: 8px;
+  margin-bottom: 40px;
+}
+
+/* 로고 그리드: 좌측 정렬, 자동 채우기 */
+.logos-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-auto-rows: 140px;
+  justify-content: start; /* 전체 그리드를 왼쪽으로 정렬 */
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* 로고 카드(아이템) 크기 및 스타일 조정 */
+.logo-item {
+  width: 100%; /* 그리드 셀 가득 채움 */
+  height: 100%;
+  padding: 0;
+  background: white;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.logo-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+}
+
+/* 로고 이미지 크기 */
+.logo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* 비율 유지하며 꽉 채우기 */
+  display: block;
+}
+
+/* 로고 그리드 접기/펼치기 */
+.partner-category {
+  position: relative;
+}
+
+.logos-grid {
+  max-height: 230px; /* 1줄 + 2줄 살짝 보이게 */
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0 12px 18px 12px; /* 양옆 패딩 추가 - 그림자 잘림 방지 */
+  margin: 0 -12px; /* 패딩만큼 마진으로 보정 */
+}
+
+.logos-grid.expanded {
+  max-height: 3000px;
+}
+
+/* 더 보기 버튼 - 그라데이션 마스크 오버레이 */
+.toggle-btn {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  width: calc(100% + 24px); /* 좌우 12px씩 확장하여 그림자 덮기 */
+  margin-left: -12px;
+  height: 120px;
+  padding-bottom: 16px;
+  background: linear-gradient(to top, rgba(255,255,255,1) 50%, rgba(255,255,255,0.5) 65%, rgba(255,255,255,0) 100%);
+  border: none;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: -120px;
+  position: relative;
+  z-index: 10;
+}
+
+.toggle-btn:hover {
+  color: #333;
+}
+
+.toggle-btn i {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.toggle-btn.expanded {
+  width: 100%;
+  margin-left: 0;
+  height: auto;
+  background: transparent;
+  padding: 16px 0 0;
+  margin-top: 0;
+  align-items: center;
+}
+
+.toggle-btn.hidden {
+  display: none;
+}
+
+/* 모바일 대응: 카드 수축, 간격 축소 */
+@media (max-width: 768px) {
+  .logos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    grid-auto-rows: 70px;
+    gap: 8px;
+    max-height: 130px; /* 1줄 + 2줄 살짝 보이게 */
+    padding: 0 8px 16px 8px;
+    margin: 0 -8px;
+  }
+  .logos-grid.expanded {
+    max-height: 3000px;
+  }
+  .logo-item {
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+  .category-title {
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+  .toggle-btn {
+    width: calc(100% + 16px); /* 좌우 8px씩 확장 */
+    margin-left: -8px;
+    height: 80px;
+    font-size: 1.2rem;
+    margin-top: -80px;
+  }
+  .toggle-btn.expanded {
+    width: 100%;
+    margin-left: 0;
+    padding: 12px 0 0;
+    margin-top: 0;
+  }
+}
+
+</style>
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.159/build/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <div class="candid-scroll-widget">
+    <!-- ▣ HERO SECTION ----------------------------------------------------- -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-title">모든 예술가들의 시작이자,<br>영감이 되는 곳</div>
+    <p>인디펜던트 아티스트를 위한 새로운 기준</p>
+  </div>
+
+  <div class="scroll-indicator"></div>
+</section>
+
+<!-- ▣ NUMBERS ---------------------------------------------------------- -->
+<section class="section-wrapper numbers-section">
+  <div class="section-inner numbers-container">
+	<!-- <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/35c932fdd2353.png" alt="CANDID MUSIC LOGO" style="width:320px; margin-bottom:80px;"> -->
+    <div class="numbers-title">This is CANDID MUSIC</div>
+    <p class="section-subtitle" style="margin-bottom:80px;">캔디드뮤직의 핵심 지표를 한눈에 확인하세요.</p>
+
+    <div class="numbers-grid">
+	  <div class="number-item">
+		<div class="number-label">월 평균 발매량</div>
+		<div class="number-value" data-target="872.1" data-suffix="곡">0</div>
+	  </div>
+	  <div class="number-item">
+		<div class="number-label">누적 발매량</div>
+		<div class="number-value" data-target="16840" data-suffix="곡">0</div>
+	  </div>
+	  <div class="number-item">
+		<div class="number-label">누적 유통 아티스트</div>
+		<div class="number-value" data-target="3982" data-suffix="명">0</div>
+	  </div>
+	  <div class="number-item">
+		<div class="number-label">타유통사 이관 비율</div>
+		<div class="number-value" data-target="0.41" data-suffix="%">0</div>
+	  </div>
+	</div>
+  </div>
+</section>
+
+
+<!-- ▣ SYSTEM SECTION (WHAT'S DIFFERENT) --------------------------------- -->
+<section id="system-section" class="section-wrapper system-section">
+  <div class="section-inner">
+    <div class="system-grid">
+      <!-- 좌상단: 메인 텍스트 블록 -->
+      <div class="feature-block text-block">
+        <span class="section-tag">WHAT'S DIFFERENT</span>
+        <div class="system-headline">
+          <span class="headline-line">캔디드뮤직의</span>
+          <span class="headline-line">혁신적인 시스템</span>
+        </div>
+        <p class="section-description">
+          독보적인 유통사가 된 비결
+        </p>
+      </div>
+      
+      <!-- 우상단: 최고의 CS 시스템 -->
+      <div class="feature-block">
+        <div class="feature-icon">
+          <i class="fas fa-headset"></i>
+        </div>
+        <div class="feature-title">최고의 CS 시스템</div>
+        <ul class="feature-list">
+          <li><strong>카카오톡 CS</strong> 최초 도입</li>
+          <li>평균 응답 시간 <strong>10분 미만</strong></li>
+          <li>무한 친절</li>
+        </ul>
+      </div>
+      
+      <!-- 좌하단: 혁신적 발매 시스템 -->
+      <div class="feature-block">
+        <div class="feature-icon">
+          <i class="fas fa-cogs"></i>
+        </div>
+        <div class="feature-title">혁신적 발매 시스템</div>
+        <ul class="feature-list">
+          <li>국내 유일 <strong>3일 즉시발매</strong> 서비스</li>
+          <li>최소 정산금액 <strong>ZERO</strong></li>
+        </ul>
+      </div>
+      
+      <!-- 우하단: 혁신적 마케팅 시스템 -->
+      <div class="feature-block">
+        <div class="feature-icon">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <div class="feature-title">최적의 마케팅 시스템</div>
+        <ul class="feature-list">
+          <li>매장음악 <strong>플레이리스트 마케팅</strong></li>
+          <li>신규 앨범 <strong>게시물, 릴스</strong> 제작</li>
+          <li>아티스트 <strong>인터뷰 매거진</strong> 제작</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▣ BUSINESS SECTION (OUR BUSINESS) ----------------------------------- -->
+<section id="business-section" class="section-wrapper business-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">OUR BUSINESS</span>
+      <div class="section-description">캔디드뮤직이 제공하는 서비스</div>
+    </div>
+    
+    <div class="business-container">
+      <div class="business-left">
+        <ul class="business-menu">
+          <li class="business-menu-item active" data-business="music-distribution" data-korean="음원유통">
+            <span class="menu-text">Music Distribution</span>
+          </li>
+          <li class="business-menu-item" data-business="music-production" data-korean="음악제작">
+            <span class="menu-text">Music Production</span>
+          </li>
+          <li class="business-menu-item" data-business="management" data-korean="매니지먼트">
+            <span class="menu-text">Management</span>
+          </li>
+          <li class="business-menu-item" data-business="concert" data-korean="공연기획">
+            <span class="menu-text">Concert Promotion</span>
+          </li>
+          <li class="business-menu-item" data-business="live-sound" data-korean="라이브사운드 엔지니어링">
+            <span class="menu-text">Live Sound Engineering</span>
+          </li>
+          <li class="business-menu-item" data-business="equipment" data-korean="음향장비판매">
+            <span class="menu-text">Equipment Sales</span>
+          </li>
+          <li class="business-menu-item" data-business="review-agency" data-korean="심의대행">
+            <span class="menu-text">Review Agency</span>
+          </li>
+          <li class="business-menu-item" data-business="curation" data-korean="공간음악 큐레이션">
+            <span class="menu-text">In-Store Music Curation</span>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="business-right">
+        <div class="business-content-wrapper">
+          <!-- Music Distribution (default) -->
+          <div class="business-content active" data-content="music-distribution">
+            <div class="business-image">
+              <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/12e29bbdcbdc9.png" alt="Music Production">
+            </div>
+            <div class="business-text">
+              <div class="business-content-title">음원유통</div>
+              <p>음원•음반을 전세계 주요 플랫폼에 배포•관리 합니다.</p>
+            </div>
+          </div>
+          
+          <!-- Music Production -->
+          <div class="business-content" data-content="music-production">
+            <div class="business-image">
+              <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/c8959d8e77a55.png" alt="Music Production">
+            </div>
+            <div class="business-text">
+              <div class="business-content-title">음원제작</div>
+              <p>기획부터 녹음, 믹싱, 마스터링까지 완성도 높은 음악을 만듭니다.</p>
+            </div>
+          </div>
+          
+          <!-- Management -->
+          <div class="business-content" data-content="management">
+            <div class="business-image">
+              <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/ccdd7be5b5239.png" alt="Management">
+            </div>
+            <div class="business-text">
+              <div class="business-content-title">매니지먼트</div>
+              <p>아티스트의 잠재력을 발굴하고 함께 성장합니다.</p>
+            </div>
+          </div>
+          
+          <!-- Concert Promotion -->
+          <div class="business-content" data-content="concert">
+            <div class="business-image">
+              <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/9c00c8416bc73.png" alt="Concert Promotion">
+            </div>
+            <div class="business-text">
+              <div class="business-content-title">공연기획</div>
+              <p>기획부터 조명,음향 등 공연의 모든 것을 진행합니다.</p>
+            </div>
+          </div>
+          
+          <!-- Live Sound -->
+          <div class="business-content" data-content="live-sound">
+            <div class="business-image">
+              <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/b9ec79e838586.png" alt="Live Sound">
+            </div>
+            <div class="business-text">
+              <div class="business-content-title">라이브사운드 엔지니어링</div>
+              <p>공연 현장의 음향을 실시간으로 최적화해 최고의 사운드를 구현합니다.</p>
+            </div>
+          </div>
+          
+          <!-- Equipment -->
+          <div class="business-content" data-content="equipment">
+            <div class="business-image">
+              <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/5fedd6875d7d4.png" alt="Equipment">
+            </div>
+            <div class="business-text">
+              <div class="business-content-title">음향장비판매</div>
+              <p>전문가용 음향 시스템과 장비를 컨설팅부터 판매, 설치까지 지원합니다.</p>
+            </div>
+          </div>
+          
+          <!-- Review Agency -->
+          <div class="business-content" data-content="review-agency">
+            <div class="business-image">
+              <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/eb3497783a71d.png" alt="Review Agency">
+            </div>
+            <div class="business-text">
+              <div class="business-content-title">심의대행</div>
+              <p>방송 심의 규정에 맞춰 음원과 영상을 사전 검토하고 대행합니다.</p>
+            </div>
+          </div>
+          
+          <!-- Playlist Curation -->
+          <div class="business-content" data-content="curation">
+            <div class="business-image">
+              <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/42501e7f08155.png" alt="In-Store Music Curation">
+            </div>
+            <div class="business-text">
+              <div class="business-content-title">공간음악 큐레이션</div>
+              <p>캔디드에 유통된 음원을 유명 매장에 제공해 아티스트의 음악을 널리 알립니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▣ HISTORY TIMELINE ------------------------------------------------ -->
+<section id="history-timeline" class="section-wrapper">
+  <div class="section-inner">
+    <div class="section-title">History Timeline</div>
+    <p class="section-subtitle">캔디드뮤직이 걸어온 역사를 소개합니다.</p>
+
+    <div class="timeline-list">
+
+      <!-- 2025 -->
+      <div class="timeline-group">
+        <div class="timeline-year">2025</div>
+        <ul class="timeline-events">
+          <li>
+            <div class="event-month">11</div>
+            <div class="event-content">
+              <div class="timeline-title">SBS 열혈농구단 OST</div>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">10</div>
+            <div class="event-content">
+              <div class="timeline-title">비형전: 도깨비의 주인 OST</div>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">10</div>
+            <div class="event-content">
+              <div class="timeline-title">아티스트 ALEPH 정규앨범 [Y] 음감회 주관‧주최</div>
+              <p>오픈 즉시 매진</p>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">06</div>
+            <div class="event-content">
+              <div class="timeline-title">MilliMax - Zombie Tiktok 음원차트 1위</div>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">06</div>
+            <div class="event-content">
+              <div class="timeline-title">예능 제작사 Studio C1 파트너 체결</div>
+              <p>HIT 프로그램 '불꽃야구' BGM 공급</p>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">06</div>
+            <div class="event-content">
+              <div class="timeline-title">아티스트 ALEPH 정규앨범 [X] 음감회 주관‧주최</div>
+              <p>오픈 즉시 매진</p>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">05</div>
+            <div class="event-content">
+              <div class="timeline-title">80만 유튜브 채널 TOWMOO(또모) 파트너 체결</div>
+              <p>신카이마코토 필름 콘서트, J애니매이션 콘서트<br> 라이브 음향 시스템 제공</p>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">05</div>
+            <div class="event-content">
+              <div class="timeline-title">누적 발매 10,000곡 돌파</div>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">04</div>
+            <div class="event-content">
+              <div class="timeline-title">음향 장비 판로 개척</div>
+              <p>
+                총 2억 원 규모 음향장비 설계<br>
+                Yamaha, Shure, JBL 등 주요 파트너 체결
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2024 -->
+      <div class="timeline-group">
+        <div class="timeline-year">2024</div>
+        <ul class="timeline-events">
+          <li>
+            <div class="event-month">07</div>
+            <div class="event-content">
+              <div class="timeline-title">콘텐츠 플랫폼 '캔디드매거진' 창간</div>
+              <p>신보 소식 및 아티스트 인터뷰 연재</p>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">01</div>
+            <div class="event-content">
+              <div class="timeline-title">누적 발매 5,000곡 돌파</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2023 -->
+      <div class="timeline-group">
+        <div class="timeline-year">2023</div>
+        <ul class="timeline-events">
+          <li>
+            <div class="event-month">06</div>
+            <div class="event-content">
+              <div class="timeline-title">공간음악 큐레이션 서비스 'INDP' 파트너 체결</div>
+              <p>
+				<a href="https://cafegm.kr/" alt="카페 공명">카페 공명</a>,
+				<a href="https://www.woncoffee.co.kr/" alt="더블유오앤">더블유오앤</a>,
+				<a href="https://www.instagram.com/jungsooksung" alt="정숙성">정숙성</a>,
+				<a href="https://www.instagram.com/seok_seodaemun" alt="석문어">석문어</a>
+              </p>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">03</div>
+            <div class="event-content">
+              <div class="timeline-title">힙합커뮤니티 컴피티션 Vol.3~6</div>
+              <p>투자 제작 및 유통</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2021 -->
+      <div class="timeline-group">
+        <div class="timeline-year">2021</div>
+        <ul class="timeline-events">
+          <li>
+            <div class="event-month">11</div>
+            <div class="event-content">
+              <div class="timeline-title">삼성카드 WINNERS SONG</div>
+              <p>삼성카드 33주년 기념 콘텐츠 음원 발매</p>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">05</div>
+            <div class="event-content">
+              <div class="timeline-title">누적 발매 100곡 돌파</div>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">04</div>
+            <div class="event-content">
+              <div class="timeline-title">음원유통사 설립</div>
+              <p>캔디드뮤직 음원유통사 전환</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2019 -->
+      <div class="timeline-group">
+        <div class="timeline-year">2019</div>
+        <ul class="timeline-events">
+          <li>
+            <div class="event-month">11</div>
+            <div class="event-content">
+              <div class="timeline-title">힙합의 발견 랩 컴피티션 주관‧주최</div>
+              <p>1~6회 총 참여자 867명 중 우승자 데뷔곡 발매</p>
+            </div>
+          </li>
+          <li>
+            <div class="event-month">04</div>
+            <div class="event-content">
+              <div class="timeline-title">랩잡·사계절출판사 협업</div>
+              <p>
+                랩잡 커뮤니티 랩 컴피티션 주관 (회원 10만)<br>
+                사계절출판사 청소년 랩대회 공동 주최
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2018 -->
+      <div class="timeline-group">
+        <div class="timeline-year">2018</div>
+        <ul class="timeline-events">
+          <li>
+            <div class="event-month">08</div>
+            <div class="event-content">
+              <div class="timeline-title">캔디드뮤직 설립</div>
+              <p>2018.08 설립</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div><!-- /.timeline-list -->
+    <button class="timeline-toggle" data-expanded="false">이전 연혁 보기 <i class="fas fa-chevron-down"></i></button>
+  </div>
+</section>
+
+<!-- ▣ PARTNERS --------------------------------------------------------- -->
+<section id="partners" class="section-wrapper partners-full">
+  <div class="section-inner">
+    <div class="section-title">Partners & Collaboration</div>
+    <p class="section-subtitle">캔디드뮤직과 함께하는 파트너사를 소개합니다.</p>
+
+    <!-- ── DSP 카테고리 ───────────────────────── -->
+    <div class="partner-category">
+      <div class="category-title">DSP</div>
+      <div class="logos-grid">
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/d72d9fc3d9226.jpg" alt="Melon"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/4a2b220dbb3bf.jpg" alt="Genie"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/36004ed8890c7.jpg" alt="FLO"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/697a28f272df7.jpg" alt="Bugs!"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/b0c486bddc592.jpg" alt="VIBE"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/10b325a3600ae.jpg" alt="YouTube Music"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/c8e016eb39c3b.jpg" alt="Apple Music"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/e0726351a65f8.jpg" alt="Spotify"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/b185a17b758ee.jpg" alt="Amazon Music"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/8077a76b268fb.jpg" alt="TIDAL"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/d442e40ab5c53.jpg" alt="Deezer"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/96750505892ca.jpg" alt="Instagram"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/47a5eacbe25b1.jpg" alt="Facebook"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/2d57da70983a0.jpg" alt="TikTok"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/86c3e3be79dde.jpg" alt="Anghami"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/997840881f01d.jpg" alt="LINE Music"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/be1706b62c99d.jpg" alt="Tencent Music"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/e290003f6e888.jpg" alt="KKBOX"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/61e8970c4b11f.jpg" alt="AWA"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/97773069919ec.jpg" alt="Pandora"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/5c6b307d2588a.jpg" alt="MOOV"></div>
+	  </div>
+      <button class="toggle-btn" data-expanded="false">더 보기 <i class="fas fa-chevron-down"></i></button>
+    </div>
+
+    <!-- ── 음향 장비 카테고리 ─────────────────── -->
+    <div class="partner-category">
+      <div class="category-title">음향 브랜드</div>
+      <div class="logos-grid">
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/c1804c93d70ba.jpg" alt="Sennheiser"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/84f58b117f22b.jpg" alt="SHURE"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/d9ae7fc5c6fbb.jpg" alt="Genelec"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/eb957053449e8.jpg" alt="AKG"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/c329e61019f3c.jpg" alt="JBL"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/784ee66b144d3.jpg" alt="하만"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/3f603dc2e5850.jpg" alt="WAVES"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/e7bcf2b763dc7.jpg" alt="MIDAS"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/74a8320557b1f.jpg" alt="AUDIENT"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/60cf5f9cac1c2.jpg" alt="Focusrite"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/e8ae441deeb14.jpg" alt="Apogee"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/c89f329871b97.jpg" alt="Behringer"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/d580cb0edda59.jpg" alt="YAMAHA"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/f684778b886ef.jpg" alt="RODE"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/af050bd34d74d.jpg" alt="영창"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/6194c260bf154.jpg" alt="Presonus SR"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/22dd75b80fbc9.jpg" alt="RADIAL"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/ed9d4e574b283.jpg" alt="Neutrik"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/a411febc8f47e.jpg" alt="삼익"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/8366f3b526d7d.jpg" alt="dBTechnologies"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/95740d987581a.jpg" alt="Neumann"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/f5e8d05ad82f0.jpg" alt="A&amp;H"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/6403fc251376c.jpg" alt="HK"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/4481b4cdd879a.jpg" alt="K&amp;M"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/28c685923ed90.jpg" alt="Rean"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/5c873313888ba.jpg" alt="Martin"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/5ebbee1be22dc.jpg" alt="Klotz"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/0be7583dae3c6.jpg" alt="Sound Devices"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/3c9128c5eac01.jpg" alt="SCHOEPS"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/00c84db8f3508.jpg" alt="DPA"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/ea85330b6fde2.jpg" alt="RYCOTE"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/27948a450333a.jpg" alt="Viviana"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/ff8991e17691a.jpg" alt="ZOOM"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/0d4e0784226eb.jpg" alt="GITZO"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/3fea2f32a536a.jpg" alt="LiveU"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/a067fbd54bbdc.jpg" alt="Ecler"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/29c19feb822e4.jpg" alt="beesneez"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/01895082b5141.jpg" alt="deity"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/9b4eabe68a29d.jpg" alt="ferrofish"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/68a943ea25f40.jpg" alt="FLOCK AUDIO"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/e49a562ed9abe.jpg" alt="HEARBACK"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/e322c90952a6f.jpg" alt="ICON PRO AUDIO"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/270dbd3ae5413.jpg" alt="ISO ACOUSTICS"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/1a55e339f386a.jpg" alt="JZ MIC"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/f087db3464841.jpg" alt="LYNX"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/c0cf2ab0f1fc7.jpg" alt="MANLEY"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/1525782be9b4b.jpg" alt="PRISM SOUND"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/105ee69492020.jpg" alt="ZYLIA"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/ba4a0214894c3.jpg" alt="EWI"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/f4e60b5b91de6.jpg" alt="sE"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/561717d65fc01.jpg" alt="R&amp;S"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/78d11931b6266.jpg" alt="ALTO"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/28bed76ba899d.jpg" alt="Beyerdynamic"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/89ae67418fc90.jpg" alt="ELAC"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/0796e8b2ab9bd.jpg" alt="Fenix"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/7e28ec3efb0b9.jpg" alt="Klark Teknik"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/c728b66cc46ca.jpg" alt="RCF"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/1b59f8fa899ec.jpg" alt="RF Explorer"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/1507d880d9764.jpg" alt="Wharfedale Pro"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/f7c2f71bd144f.jpg" alt="Gravity"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/4fcbbe7462073.jpg" alt="imi"></div>
+	  </div>
+      <button class="toggle-btn" data-expanded="false">더 보기 <i class="fas fa-chevron-down"></i></button>
+    </div>
+
+    <!-- ── 콘텐츠 프로덕션 카테고리 ─────────────── -->
+    <div class="partner-category">
+      <div class="category-title">콘텐츠 프로덕션</div>
+      <div class="logos-grid">
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/191e55249b5ac.jpg" alt="NOA"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/a3df7290b9645.jpg" alt="삼성카드"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/91d392646b0f9.jpg" alt="GlueBlue"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/fc135669604d2.jpg" alt="인디피"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/7c9c7b71e059c.jpg" alt="Studio C1"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/1cd2eb16171e7.jpg" alt="사계절 출판사"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/ad542d4456b7d.jpg" alt="또모"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/3cdc984bc5654.jpg" alt="더블유 스튜디오"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/a5675263ddee3.jpg" alt="821 사운드"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/974b1882bf4cc.jpg" alt="레코드팩토리"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/88300a151fb92.jpg" alt="위오너스 뮤직"></div>
+		<div class="logo-item"><img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/9ee962cfb3027.jpg" alt="플럭서스"></div>
+      </div>
+      <button class="toggle-btn" data-expanded="false">더 보기 <i class="fas fa-chevron-down"></i></button>
+    </div>
+  </div>
+</section>
+
+    </div>
+
+    <!-- ▣ SCRIPT ----------------------------------------------------------- -->
+<script>
+/* ── Identity 카드 순차 애니메이션 ─────────────────── */
+const identityObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add("visible");
+        }, index * 100);
+      }
+    });
+  },
+  { threshold: 0.1 }
+);
+
+document.querySelectorAll(".identity-card").forEach((card) => {
+  identityObserver.observe(card);
+});
+
+/* ── 숫자 카운트 애니메이션 ─────────────────────── */
+const numObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      const end = +target.dataset.target; // 목표값 (예: 0.41)
+      const suffix = target.dataset.suffix || "";
+
+      // ── step 계산 통일 ─────────────────────────
+      let step;
+      if (end % 1 !== 0) {
+        // 소수점이 있든 없든 50분할
+        step = end / 50;
+      } else {
+        step = Math.ceil(end / 50);
+      }
+      // 최소값 보장 (0.01 보다 작으면 0.01)
+      if (step < 0.01) step = 0.01;
+
+      // ── 초기 너비 고정 (레이블 흔들림 방지) ─────────
+      // 최종값으로 너비 계산
+      target.style.visibility = 'hidden';
+      target.textContent = end.toLocaleString() + suffix;
+      const finalWidth = target.offsetWidth;
+      target.style.minWidth = finalWidth + 'px';
+      target.style.visibility = 'visible';
+      
+      // ── 카운트 애니메이션 ─────────────────────
+      let current = 0;
+      target.textContent = '0' + suffix; // 초기값 설정
+      
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= end) {
+          target.textContent = end.toLocaleString() + suffix;
+          clearInterval(timer);
+        } else {
+          // 소수점 자리수 유지
+          target.textContent =
+            end % 1 !== 0
+              ? current.toFixed(String(end).split(".")[1].length) + suffix
+              : Math.floor(current).toLocaleString() + suffix;
+        }
+      }, 30);
+
+      numObserver.unobserve(target);
+    });
+  },
+  { threshold: 0.4 }
+);
+
+document
+  .querySelectorAll(".number-value")
+  .forEach((el) => numObserver.observe(el));
+
+/* ── 스무스 스크롤 ─────────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute("href"));
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+});
+
+(function () {
+  "use strict";
+
+  // Hero 섹션 찾기
+  const heroSection = document.getElementById("hero");
+  if (!heroSection) {
+    return;
+  }
+
+  // 캔버스 생성 및 삽입
+  const canvas = document.createElement("canvas");
+  canvas.id = "hero-neon-canvas";
+  heroSection.insertBefore(canvas, heroSection.firstChild);
+
+  // Three.js 씬 설정
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    alpha: true,
+    antialias: false, // 성능 최적화
+  });
+  renderer.setClearColor(0x000000, 0);
+
+  // 셰이더 정의
+  const vertexShader = `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = vec4(position, 1.0);
+    }
+  `;
+
+  // ─── fragmentShader ─────────────────────────────────────────
+  const fragmentShader = `
+  precision highp float;
+  uniform float u_time;
+  uniform vec2 u_resolution;
+  varying vec2 vUv;
+
+  float circle(vec2 st, vec2 center, float radius) {
+    float d = distance(st, center);
+    // 경계 페이드 구간을 넓혀서 훨씬 부드럽게
+    return smoothstep(radius + 0.1, radius - 0.1, d);
+  }
+
+  void main() {
+    vec2 st = vUv;
+
+    // 블롭1 (핑크)
+    vec2 c1 = vec2(0.3 + 0.2*sin(u_time*0.3), 0.5 + 0.2*cos(u_time*0.2));
+    float b1 = circle(st, c1, 0.3);
+    vec3 col1 = vec3(1.0, 0.5, 0.7);
+
+    // 블롭2 (퍼플)
+    vec2 c2 = vec2(0.7 + 0.25*cos(u_time*0.4+1.0), 0.4 + 0.25*sin(u_time*0.3+2.0));
+    float b2 = circle(st, c2, 0.35);
+    vec3 col2 = vec3(0.7, 0.4, 1.0);
+
+    // 블롭3 (아쿠아)
+    vec2 c3 = vec2(0.5 + 0.3*sin(u_time*0.2+3.0), 0.6 + 0.3*cos(u_time*0.25+4.0));
+    float b3 = circle(st, c3, 0.25);
+    vec3 col3 = vec3(0.4, 1.0, 0.9);
+
+    // 부드러운 블렌딩
+    vec3 color = vec3(0.0);
+    color = mix(color, col1, b1 * 0.6);
+    color = mix(color, col2, b2 * 0.6);
+    color = mix(color, col3, b3 * 0.6);
+
+    // 은은한 중앙 글로우 (화이트는 살짝만)
+    float dist = distance(st, vec2(0.5));
+    float glow = smoothstep(0.8, 0.2, dist) * 0.3;
+    color += vec3(1.0) * glow;
+
+    // 알파: 블롭+글로우를 조합하되 과하지 않게
+    float alpha = max(max(b1, b2), b3) * 0.8 + glow * 0.5;
+    gl_FragColor = vec4(color, alpha);
+  }
+`;
+
+  // 머티리얼 생성
+  const material = new THREE.ShaderMaterial({
+    uniforms: {
+      u_time: { value: 0.0 },
+      u_resolution: { value: new THREE.Vector2() },
+    },
+    vertexShader: vertexShader,
+    fragmentShader: fragmentShader,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+  });
+
+  // 플레인 지오메트리 (전체 화면)
+  const geometry = new THREE.PlaneGeometry(2, 2);
+  const mesh = new THREE.Mesh(geometry, material);
+  scene.add(mesh);
+
+  // 리사이즈 핸들러
+  function handleResize() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    // 렌더러 크기 조정
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // 성능 최적화
+
+    // 유니폼 업데이트
+    material.uniforms.u_resolution.value.set(width, height);
+  }
+
+  // 초기 리사이즈
+  handleResize();
+  window.addEventListener("resize", handleResize);
+
+  // 애니메이션 루프
+  let animationId;
+  const clock = new THREE.Clock();
+
+  function animate() {
+    animationId = requestAnimationFrame(animate);
+
+    // 시간 업데이트 (속도: 0.0005)
+    const delta = clock.getDelta();
+    material.uniforms.u_time.value += delta * 0.5;
+
+    // 렌더링
+    renderer.render(scene, camera);
+  }
+
+  // 애니메이션 시작
+  animate();
+
+  // 페이지 이탈 시 정리
+  window.addEventListener("beforeunload", () => {
+    cancelAnimationFrame(animationId);
+    renderer.dispose();
+    geometry.dispose();
+    material.dispose();
+  });
+})();
+
+/* ── Service Links Click Handler ─────────────────────── */
+function initServiceLinks() {
+    const serviceItems = document.querySelectorAll('.list-item[data-link]');
+    
+    serviceItems.forEach(item => {
+        item.style.cursor = 'pointer';
+        
+        item.addEventListener('click', function() {
+            const link = this.getAttribute('data-link');
+            if (link) {
+                window.open(link, '_blank');
+            }
+        });
+        
+        // 접근성을 위한 키보드 이벤트
+        item.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const link = this.getAttribute('data-link');
+                if (link) {
+                    window.open(link, '_blank');
+                }
+            }
+        });
+        
+        // 접근성을 위한 tabindex 설정
+        item.setAttribute('tabindex', '0');
+        item.setAttribute('role', 'button');
+    });
+}
+
+/* ── Service Animation ─────────────────────── */
+function initServiceAnimation() {
+    // 서비스 섹션 자체를 먼저 표시
+    const serviceSection = document.querySelector(".service-section");
+    if (serviceSection) {
+        serviceSection.style.opacity = "1";
+        serviceSection.style.visibility = "visible";
+        serviceSection.classList.add("animate-in");
+    }
+    
+    // IntersectionObserver를 사용하여 각 밴드의 애니메이션 처리
+    const serviceBands = document.querySelectorAll(".service-band");
+    
+    const bandObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                
+                // 밴드 내부 요소들 순차적 애니메이션
+                const copyBlock = entry.target.querySelector('.copy-block');
+                const headlineLines = entry.target.querySelectorAll('.headline-line');
+                const listItems = entry.target.querySelectorAll('.list-item');
+                const businessItems = entry.target.querySelectorAll('.business-item');
+                
+                // Copy block 애니메이션
+                if (copyBlock) {
+                    setTimeout(() => copyBlock.classList.add('visible'), 100);
+                }
+                
+                // Headline lines 애니메이션
+                headlineLines.forEach((line, index) => {
+                    setTimeout(() => line.classList.add('visible'), 200 + (index * 100));
+                });
+                
+                // List items 애니메이션
+                listItems.forEach((item, index) => {
+                    setTimeout(() => item.classList.add('visible'), 400 + (index * 100));
+                });
+                
+                
+                // Business items 애니메이션
+                businessItems.forEach((item, index) => {
+                    setTimeout(() => item.classList.add('visible'), 200 + (index * 100));
+                });
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '50px'
+    });
+
+    serviceBands.forEach(band => {
+        bandObserver.observe(band);
+    });
+}
+
+
+
+/* ── Business Section Interactive Menu ─────────────────────── */
+function initBusinessMenu() {
+    const menuItems = document.querySelectorAll('.business-menu-item');
+    const contents = document.querySelectorAll('.business-content');
+    const businessMenu = document.querySelector('.business-menu');
+    
+    if (!menuItems.length || !contents.length) return;
+    
+    // Calculate and fix button widths to prevent instability
+    function calculateAndFixWidths() {
+        menuItems.forEach(item => {
+            const menuText = item.querySelector('.menu-text');
+            const koreanText = item.getAttribute('data-korean');
+            const englishText = menuText.getAttribute('data-english') || menuText.textContent;
+            
+            // Store original English text if not already stored
+            if (!menuText.getAttribute('data-english')) {
+                menuText.setAttribute('data-english', englishText);
+            }
+            
+            // Temporarily store current text
+            const currentText = menuText.textContent;
+            
+            // Measure width for English text
+            menuText.textContent = englishText;
+            const englishWidth = menuText.offsetWidth;
+            
+            // Measure width for Korean text
+            menuText.textContent = koreanText;
+            const koreanWidth = menuText.offsetWidth;
+            
+            // Restore original text
+            menuText.textContent = currentText;
+            
+            // Set minimum width to the larger of the two widths plus padding
+            const maxWidth = Math.max(englishWidth, koreanWidth) + 32; // Add padding
+            item.style.minWidth = `${maxWidth}px`;
+        });
+    }
+    
+    // Calculate widths on initialization
+    calculateAndFixWidths();
+    
+    // Scroll to active item on mobile
+    function scrollToActive() {
+        if (window.innerWidth <= 768 && businessMenu) {
+            const activeItem = businessMenu.querySelector('.business-menu-item.active');
+            if (activeItem) {
+                const scrollLeft = activeItem.offsetLeft - (businessMenu.offsetWidth / 2) + (activeItem.offsetWidth / 2);
+                businessMenu.scrollTo({
+                    left: Math.max(0, scrollLeft),
+                    behavior: 'smooth'
+                });
+            }
+        }
+    }
+    
+    menuItems.forEach(item => {
+        const menuText = item.querySelector('.menu-text');
+        const koreanText = item.getAttribute('data-korean');
+        const englishText = menuText.getAttribute('data-english') || menuText.textContent;
+        
+        // Store original English text as data attribute
+        menuText.setAttribute('data-english', englishText);
+        
+        // Set Korean text for active item on load
+        if (item.classList.contains('active')) {
+            menuText.textContent = koreanText;
+        }
+        
+        // Hover effects - show Korean text (only on non-touch devices)
+        item.addEventListener('mouseenter', function() {
+            if (!this.classList.contains('active') && !('ontouchstart' in window)) {
+                menuText.textContent = koreanText;
+            }
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            if (!this.classList.contains('active') && !('ontouchstart' in window)) {
+                menuText.textContent = englishText;
+            }
+        });
+        
+        // Click handler
+        item.addEventListener('click', function() {
+            const targetBusiness = this.getAttribute('data-business');
+            
+            // Update all menu items
+            menuItems.forEach(mi => {
+                const text = mi.querySelector('.menu-text');
+                const isActive = mi === this;
+                
+                mi.classList.toggle('active', isActive);
+                
+                // Set text based on active state
+                if (isActive) {
+                    text.textContent = mi.getAttribute('data-korean');
+                } else {
+                    text.textContent = text.getAttribute('data-english');
+                }
+            });
+            
+            // Update active content
+            contents.forEach(content => {
+                content.classList.remove('active');
+                if (content.getAttribute('data-content') === targetBusiness) {
+                    content.classList.add('active');
+                }
+            });
+            
+            // Scroll to active item on mobile
+            setTimeout(scrollToActive, 100);
+        });
+        
+        // Keyboard accessibility
+        item.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+            }
+        });
+        
+        item.setAttribute('tabindex', '0');
+        item.setAttribute('role', 'button');
+        item.setAttribute('aria-pressed', item.classList.contains('active'));
+    });
+    
+    // Update aria-pressed on click
+    menuItems.forEach(item => {
+        item.addEventListener('click', function() {
+            menuItems.forEach(mi => mi.setAttribute('aria-pressed', 'false'));
+            this.setAttribute('aria-pressed', 'true');
+        });
+    });
+    
+    // Scroll to active item on initialization for mobile
+    setTimeout(scrollToActive, 300);
+    
+    // Recalculate widths on window resize
+    let resizeTimeout;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+            calculateAndFixWidths();
+            scrollToActive();
+        }, 250);
+    });
+}
+
+/* ── 초기화 함수 ─────────────────────── */
+function initAboutPage() {
+    // Service 및 Content 관련 초기화
+    initServiceLinks();
+    initServiceAnimation();
+    initBusinessMenu();
+}
+
+/* ── Timeline 토글 기능 ─────────────────────── */
+function initTimelineToggle() {
+    const toggleBtn = document.querySelector('#history-timeline .timeline-toggle');
+    const timelineList = document.querySelector('#history-timeline .timeline-list');
+
+    if (!toggleBtn || !timelineList) return;
+
+    toggleBtn.addEventListener('click', function() {
+        const isExpanded = this.dataset.expanded === 'true';
+
+        if (isExpanded) {
+            timelineList.classList.remove('expanded');
+            this.classList.remove('expanded');
+            this.innerHTML = '이전 연혁 보기 <i class="fas fa-chevron-down"></i>';
+            this.dataset.expanded = 'false';
+        } else {
+            timelineList.classList.add('expanded');
+            this.classList.add('expanded');
+            this.innerHTML = '접기 <i class="fas fa-chevron-up"></i>';
+            this.dataset.expanded = 'true';
+        }
+    });
+}
+
+/* ── Partners 토글 기능 ─────────────────────── */
+function initPartnersToggle() {
+    const toggleBtns = document.querySelectorAll('.partner-category .toggle-btn');
+
+    toggleBtns.forEach(btn => {
+        const grid = btn.previousElementSibling;
+
+        // 1줄에 모두 표시되면 버튼 숨기기
+        if (grid && grid.scrollHeight <= grid.clientHeight) {
+            btn.classList.add('hidden');
+        }
+
+        btn.addEventListener('click', function() {
+            const isExpanded = this.dataset.expanded === 'true';
+
+            if (isExpanded) {
+                grid.classList.remove('expanded');
+                this.classList.remove('expanded');
+                this.innerHTML = '더 보기 <i class="fas fa-chevron-down"></i>';
+                this.dataset.expanded = 'false';
+            } else {
+                grid.classList.add('expanded');
+                this.classList.add('expanded');
+                this.innerHTML = '접기 <i class="fas fa-chevron-up"></i>';
+                this.dataset.expanded = 'true';
+            }
+        });
+    });
+}
+
+/* ── DOM 로드 시 초기화 ─────────────────────── */
+document.addEventListener('DOMContentLoaded', function() {
+    initAboutPage();
+    initTimelineToggle();
+    initPartnersToggle();
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아임웹 위젯 테스트</title>
+    <style>
+        /* 로컬 테스트용: 아임웹과 동일한 rem 기준 설정 */
+        html {
+            font-size: 62.5%; /* 1rem = 10px (10/16 = 0.625) */
+        }
+        body {
+            font-size: 1.6rem; /* 16px 기본 폰트 크기 */
+        }
+    </style>
+    <link rel="stylesheet" href="css/widget.css">
+</head>
+<body>
+    <!-- 아임웹 위젯 컨테이너 -->
+    <div class="candid-widget-container">
+        <!-- 히어로 섹션 -->
+        <section class="candid-widget candid-widget-hero" id="home">
+            <div class="hero-content">
+                <div class="hero-title">
+                    <span class="hero-line1">3일 발매 시대,</span>
+                    <span class="hero-line2">국내 1위가 증명합니다</span>
+                </div>
+                <div class="hero-subtitle">가장 많은 아티스트가 선택한 음원유통 파트너</div>
+                <button class="btn btn-primary hero-cta" onclick="window.location.href =('https://www.candidmusic.co.kr/submit-music')">음원유통접수 →</button>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- For Independent 섹션 -->
+        <section class="candid-widget candid-widget-independent candid-section" id="independent">
+            <div class="candid-container candid-container--no-padding independent">
+                <div class="independent-logo-area">
+                    <svg width="312" height="64" viewBox="0 0 312 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M82.8402 41.7554C81.1876 40.807 79.9013 39.4831 78.9717 37.793C78.0421 36.1028 77.582 34.1686 77.582 31.9996C77.582 29.8306 78.0421 27.9058 78.9717 26.2063C79.9013 24.5161 81.1876 23.192 82.8402 22.2437C84.4928 21.2953 86.3707 20.8164 88.474 20.8164C91.2815 20.8164 93.6008 21.5583 95.4224 23.0325C97.2533 24.5066 98.4552 26.5068 99.028 29.0232H93.3942C92.9622 28.1406 92.3331 27.4455 91.5162 26.9479C90.6993 26.4502 89.7604 26.2063 88.6805 26.2063C87.0937 26.2063 85.8073 26.732 84.8214 27.7837C83.8449 28.8353 83.3473 30.2438 83.3473 31.9902C83.3473 33.7367 83.8355 35.1263 84.8214 36.1874C85.7979 37.2484 87.0843 37.7836 88.6805 37.7836C89.8355 37.7836 90.8401 37.502 91.704 36.9292C92.5584 36.3564 93.1876 35.5677 93.5819 34.563H99.1594C98.643 37.2015 97.4505 39.2953 95.6007 40.8446C93.7416 42.3939 91.366 43.1638 88.474 43.1638C86.3707 43.1638 84.4928 42.6849 82.8402 41.7366V41.7554Z" fill="black"/>
+                        <path d="M142.971 21.1647V42.9016H140.68L129.75 31.85L129.816 35.7562V42.8455H124.238V21.0801H126.529L137.487 31.7938L137.393 27.9534V21.1741H142.971V21.1647Z" fill="black"/>
+                        <path d="M162.032 22.5165C163.713 23.4179 165.018 24.6855 165.948 26.3287C166.877 27.9719 167.337 29.8593 167.337 31.9813C167.337 34.1034 166.868 36.0283 165.948 37.6809C165.018 39.3335 163.713 40.6103 162.032 41.5023C160.351 42.3943 158.417 42.8452 156.229 42.8452H147.619V21.1738H156.229C158.417 21.1738 160.351 21.6245 162.032 22.5165ZM160.145 36.2349C161.084 35.2114 161.553 33.7935 161.553 31.9813C161.553 30.1691 161.084 28.7795 160.145 27.7654C159.206 26.7513 157.891 26.2441 156.201 26.2441H153.291V37.7653H156.201C157.891 37.7653 159.206 37.2583 160.145 36.2349Z" fill="black"/>
+                        <path d="M176.502 21.1641V42.8354H170.84V21.1641H176.502Z" fill="black"/>
+                        <path d="M195.562 22.5165C197.242 23.4179 198.547 24.6855 199.477 26.3287C200.407 27.9719 200.867 29.8593 200.867 31.9813C200.867 34.1034 200.397 36.0283 199.477 37.6809C198.547 39.3335 197.242 40.6103 195.562 41.5023C193.881 42.3943 191.947 42.8452 189.759 42.8452H181.148V21.1738H189.759C191.947 21.1738 193.881 21.6245 195.562 22.5165ZM193.674 36.2349C194.613 35.2114 195.083 33.7935 195.083 31.9813C195.083 30.1691 194.613 28.7795 193.674 27.7654C192.735 26.7513 191.421 26.2441 189.721 26.2441H186.81V37.7653H189.721C191.411 37.7653 192.726 37.2583 193.674 36.2349Z" fill="black"/>
+                        <path d="M233.45 21.1074V42.8446H227.788V36.8351L227.91 32.0371L222.464 37.5769H222.06L216.642 32.0371L216.736 36.8351V42.8446H211.074V21.1074H213.365L222.286 30.4877L231.168 21.1074H233.459H233.45Z" fill="black"/>
+                        <path d="M242.154 42.1034C240.793 41.3804 239.741 40.3757 239.009 39.0894C238.276 37.7936 237.91 36.3006 237.91 34.5823V21.1738H243.581V34.5541C243.581 35.6245 243.873 36.4507 244.445 37.014C245.018 37.5868 245.844 37.8687 246.924 37.8687C248.004 37.8687 248.821 37.5868 249.403 37.014C249.985 36.4507 250.267 35.6245 250.267 34.5541V21.1738H255.938V34.5823C255.938 36.2912 255.572 37.7936 254.84 39.0894C254.107 40.3757 253.056 41.3898 251.694 42.1034C250.333 42.8264 248.746 43.1831 246.924 43.1831C245.103 43.1831 243.516 42.8264 242.154 42.1034Z" fill="black"/>
+                        <path d="M261.675 41.249C260.097 39.9626 259.309 38.1692 259.309 35.8782H264.849C264.849 36.62 265.14 37.2022 265.712 37.6154C266.295 38.0285 267.111 38.235 268.191 38.235C269.205 38.235 269.985 38.0659 270.548 37.7279C271.102 37.3899 271.384 36.9204 271.384 36.3195C271.384 35.7185 271.074 35.3149 270.473 35.0332C269.863 34.7515 268.877 34.545 267.515 34.3948C264.689 34.0849 262.651 33.3336 261.403 32.1317C260.154 30.9298 259.525 29.3618 259.525 27.4275C259.525 26.1505 259.881 25.0051 260.595 24.0098C261.309 23.0051 262.304 22.2257 263.581 21.6717C264.858 21.1178 266.332 20.8359 268.003 20.8359C269.675 20.8359 271.149 21.1272 272.435 21.7187C273.712 22.3009 274.708 23.1365 275.421 24.2069C276.135 25.2773 276.492 26.5167 276.492 27.9252H271.046C271.046 27.2397 270.783 26.7139 270.257 26.329C269.731 25.944 268.999 25.7561 268.069 25.7561C267.14 25.7561 266.426 25.9251 265.919 26.2538C265.412 26.5824 265.158 27.0427 265.158 27.6155C265.158 28.1882 265.402 28.5919 265.9 28.8829C266.398 29.174 267.252 29.3805 268.473 29.5026C271.506 29.8124 273.703 30.5543 275.064 31.7186C276.426 32.8829 277.102 34.4698 277.102 36.4698C277.102 37.7938 276.736 38.9581 275.985 39.9816C275.243 41.005 274.201 41.7938 272.858 42.3478C271.515 42.9018 269.975 43.1833 268.248 43.1833C265.44 43.1833 263.243 42.5354 261.665 41.249H261.675Z" fill="black"/>
+                        <path d="M286.211 21.1641V42.8354H280.549V21.1641H286.211Z" fill="black"/>
+                        <path d="M294.981 41.7554C293.328 40.807 292.042 39.4831 291.112 37.793C290.183 36.1028 289.723 34.1686 289.723 31.9996C289.723 29.8306 290.183 27.9058 291.112 26.2063C292.042 24.5161 293.328 23.192 294.981 22.2437C296.633 21.2953 298.511 20.8164 300.615 20.8164C303.422 20.8164 305.741 21.5583 307.563 23.0325C309.394 24.5066 310.596 26.5068 311.168 29.0232H305.535C305.103 28.1406 304.474 27.4455 303.657 26.9479C302.84 26.4502 301.901 26.2063 300.821 26.2063C299.234 26.2063 297.948 26.732 296.971 27.7837C295.986 28.8353 295.497 30.2438 295.497 31.9902C295.497 33.7367 295.986 35.1263 296.971 36.1874C297.948 37.2484 299.234 37.7836 300.821 37.7836C301.976 37.7836 302.981 37.502 303.845 36.9292C304.699 36.3564 305.328 35.5677 305.723 34.563H311.3C310.784 37.2015 309.6 39.2953 307.741 40.8446C305.882 42.3939 303.507 43.1638 300.615 43.1638C298.511 43.1638 296.633 42.6849 294.981 41.7366V41.7554Z" fill="black"/>
+                        <path d="M105.508 42.845H99.4043V42.535L109.592 20.9482H112.071L122.23 42.535V42.845H116.127L110.832 31.1079L105.508 42.845Z" fill="black"/>
+                        <path d="M57.8258 38.5728C57.5347 38.3192 57.2343 38.0939 56.9244 37.8873C55.6944 37.0798 54.2672 36.5916 52.793 36.4977C52.577 36.4789 52.3892 36.4789 52.2202 36.4789C50.8681 36.4789 49.5818 36.7887 48.3799 37.3896C47.7508 37.7089 47.1498 38.1127 46.6146 38.5728C45.9386 39.1643 45.3657 39.8497 44.8963 40.6196C44.8869 40.6384 44.8682 40.6573 44.8494 40.6854C44.4362 41.3427 43.7038 41.7369 42.9244 41.7369C41.6756 41.7369 40.6616 40.7229 40.6428 39.4741V24.5259C40.6522 23.2677 41.6756 22.2628 42.9244 22.2628C43.7038 22.2628 44.408 22.6479 44.8306 23.3052C44.8494 23.324 44.8587 23.3522 44.8775 23.371C45.3469 24.1503 45.9292 24.8451 46.6052 25.4366C47.1404 25.9061 47.732 26.3005 48.3705 26.6197C49.5724 27.2301 50.8681 27.5305 52.2202 27.5305C52.3892 27.5305 52.5676 27.5305 52.793 27.5117C54.2672 27.4178 55.6944 26.9296 56.9244 26.1221C57.2343 25.9155 57.5441 25.6808 57.8258 25.4272C59.4033 24.047 60.4268 22.1503 60.6897 20.0846C60.7367 19.6996 60.7648 19.3427 60.7648 18.9858C60.7648 17.2957 60.2671 15.6525 59.3281 14.2534C59.3281 14.2534 59.3187 14.2348 59.3093 14.2255V14.2067C59.3093 14.2067 59.2907 14.2066 59.2907 14.1973C53.3282 5.31465 43.3845 0 32.6991 0C24.1545 0 16.117 3.32392 10.0701 9.37085C4.02314 15.4178 0.699219 23.4554 0.699219 32C0.699219 40.5446 4.03253 48.582 10.0701 54.6289C16.1076 60.6759 24.1545 64 32.6991 64C43.3751 64 53.3094 58.7042 59.2719 49.8309C59.2813 49.8122 59.2906 49.7933 59.3093 49.7745C60.2577 48.3661 60.7554 46.7228 60.7554 45.0139C60.7554 44.6571 60.7273 44.3004 60.6803 43.9154C60.4174 41.8497 59.3939 39.953 57.8164 38.5728H57.8258ZM13.7509 34.2346C13.7509 35.9248 12.38 37.2957 10.6898 37.2957C8.99968 37.2957 7.61939 35.9248 7.61939 34.2346V29.7745C7.61939 28.0844 8.99029 26.7041 10.6898 26.7041C12.3893 26.7041 13.7509 28.075 13.7509 29.7745V34.2346ZM24.8682 40.9484C24.8682 42.6761 23.4692 44.075 21.7415 44.075C20.0138 44.075 18.6146 42.6761 18.6146 40.9484V23.0704C18.6146 21.3427 20.0138 19.9436 21.7415 19.9436C23.4692 19.9436 24.8682 21.3427 24.8682 23.0704V40.9484ZM35.9292 48.5256C35.9292 50.2533 34.5301 51.6525 32.8024 51.6525C31.0747 51.6525 29.6757 50.2533 29.6757 48.5256V15.4741C29.6757 13.7464 31.0747 12.3475 32.8024 12.3475C34.5301 12.3475 35.9292 13.7464 35.9292 15.4741V48.5256Z" fill="#F60000"/>
+                    </svg>
+                </div>
+                <div class="independent-bottom">
+                    <div class="independent-content">
+                        <div class="title-wrapper">
+                            <div class="independent-title-front">For Independent</div>
+                            <div class="independent-title-blur blur-1">For Independent</div>
+                            <div class="independent-title-blur blur-2">For Independent</div>
+                            <div class="independent-title-blur blur-3">For Independent</div>
+                            <div class="independent-title-blur blur-4">For Independent</div>
+                            <div class="independent-title-blur blur-5">For Independent</div>
+                            <div class="independent-title-blur blur-6">For Independent</div>
+                        </div>
+                        <div class="independent-description">
+                            <p class="main-text">인디펜던트 아티스트의 세상이 시작됩니다.</p>
+                            <p class="unified-subtitle">
+                                과거와 달리 이제 소속사는 '필수'가 아닙니다. <br>
+                                아티스트의 역량과 적절한 인프라만 있다면 충분합니다.<br>
+                                CANDID는 당신의 음악을 세상에 공개하고,<br class="mobile-br"> 성장을 돕는 대체불가한 파트너입니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="independent-circular-svg">
+                        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <path id="circlePath" d="M 200, 200 m -150, 0 a 150,150 0 1,1 300,0 a 150,150 0 1,1 -300,0"/>
+                            </defs>
+                            <text font-size="32" fill="white" letter-spacing="8">
+                                <textPath href="#circlePath" startOffset="0%">
+                                    For Independent · For Independent · For Independent · 
+                                </textPath>
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All in One 섹션 -->
+        <section class="candid-widget candid-widget-allinone candid-section candid-section--overflow-hidden" id="allinone">
+            <div class="allinone-header">
+                <div class="candid-container candid-container--flex">
+                    <div class="allinone-left">
+                        <div class="allinone-title">All in One</div>
+                    </div>
+                    <div class="allinone-right">
+                        <p class="unified-subtitle allinone-subtitle-layout">캔디드는 혁신적인 올인원 시스템을 제공합니다.<br>아티스트 음악 여정의 모든 것을 캔디드에서 해결하세요.</p>
+                        <button class="btn btn-primary allinone-cta" onclick="window.location.href =('https://www.candidmusic.co.kr/about')">About Us →</button>
+                    </div>
+                </div>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/12e29bbdcbdc9.png" alt="음원유통">
+                    <div class="service-overlay"></div>
+                    <div class="service-card-title">음원유통</div>
+                </div>
+                <div class="service-card">
+                    <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/c8959d8e77a55.png" alt="음원제작">
+                    <div class="service-overlay"></div>
+                    <div class="service-card-title">음원제작</div>
+                </div>
+                <div class="service-card">
+                    <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/ccdd7be5b5239.png" alt="매니지먼트">
+                    <div class="service-overlay"></div>
+                    <div class="service-card-title">매니지먼트</div>
+                </div>
+                <div class="service-card">
+                    <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/9c00c8416bc73.png" alt="공연기획">
+                    <div class="service-overlay"></div>
+                    <div class="service-card-title">공연기획</div>
+                </div>
+                <div class="service-card">
+                    <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/b9ec79e838586.png" alt="라이브음향">
+                    <div class="service-overlay"></div>
+                    <div class="service-card-title">라이브음향</div>
+                </div>
+                <div class="service-card">
+                    <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/5fedd6875d7d4.png" alt="음향장비판매">
+                    <div class="service-overlay"></div>
+                    <div class="service-card-title">음향장비판매</div>
+                </div>
+                <div class="service-card">
+                    <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/eb3497783a71d.png" alt="심의대행">
+                    <div class="service-overlay"></div>
+                    <div class="service-card-title">심의대행</div>
+                </div>
+                <div class="service-card">
+                    <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/42501e7f08155.png" alt="공간음악 큐레이션">
+                    <div class="service-overlay"></div>
+                    <div class="service-card-title">공간음악 큐레이션</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 아티스트 섹션 -->
+        <section class="candid-widget candid-widget-artist candid-section" id="artist">
+            <div class="candid-container">
+                <div class="section-header section-header--center">
+                    <div class="title-red">Artists</div>
+                    <div class="main-title">함께 쌓아 올린<br>눈부신 성장</div>
+                    <p class="unified-subtitle">
+                        캔디드뮤직은 인디 아티스트의 꿈을 현실로 만듭니다.<br>
+                        아티스트의 성공 스토리를 직접 확인하세요
+                    </p>
+                </div>
+                <div class="artist-list">
+                    <div class="artist-item" data-artist="1">
+                        <div class="artist-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/62d5873cc69c5.png" alt="ALEPH">
+                        </div>
+                        <div class="artist-content">
+                            <div class="artist-info">
+                                <div class="artist-name">ALEPH</div>
+                            </div>
+                            <div class="artist-details">
+                                <div class="artist-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">발매곡 스트리밍 수</span>
+                                        <span class="stat-value">1억 회 이상</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">멜론 팬 수</span>
+                                        <span class="stat-value">22,567명</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">스포티파이 월 별 리스너</span>
+                                        <span class="stat-value">153,214명</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">유튜브 구독자</span>
+                                        <span class="stat-value">6.9만 명</span>
+                                    </div>
+                                </div>
+                                <div class="artist-additional">
+                                    <p>BTS 정국, 제이홉의 애창곡 &lt;No One Told Me Why&gt;</p>
+                                    <p>2024 애플뮤직 '최고의 음악' 선정 &lt;쿵&gt;</p>
+                                </div>
+                                <button class="artist-btn" onclick="window.location.href =('https://www.youtube.com/@alephriends')">아티스트 정보 →</button>
+                            </div>
+                        </div>
+                    </div>
+				  <!--
+                    <div class="artist-item" data-artist="2">
+                        <div class="artist-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/fbbf5b996805f.png" alt="Ghvstclub">
+                        </div>
+                        <div class="artist-content">
+                            <div class="artist-info">
+                                <div class="artist-name">Ghvstclub</div>
+                            </div>
+                            <div class="artist-details">
+                                <div class="artist-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">멜론 팬 수</span>
+                                        <span class="stat-value">1,842명</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">스포티파이 월 별 리스너</span>
+                                        <span class="stat-value">31,604명</span>
+                                    </div>
+                                </div>
+                                <div class="artist-additional">
+                                    <p>KOREAN HipHOP AWARDS 2024</p>
+                                    <p>[올해의 신인 아티스트 후보]</p>
+                                </div>
+                                <button class="artist-btn" onclick="window.location.href =('https://www.instagram.com/ghvstclub/')">아티스트 정보 →</button>
+                            </div>
+                        </div>
+                    </div> 
+-->
+                    <div class="artist-item" data-artist="3">
+                        <div class="artist-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/8cdd095b56654.png" alt="경제환">
+                        </div>
+                        <div class="artist-content">
+                            <div class="artist-info">
+                                <div class="artist-name">경제환</div>
+                            </div>
+                            <div class="artist-details">
+                                <div class="artist-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">멜론 팬 수</span>
+                                        <span class="stat-value">15,505명</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">유튜브 구독자 수</span>
+                                        <span class="stat-value">2.17만명</span>
+                                    </div>
+                                </div>
+                                <div class="artist-additional">
+                                    <p>작사, 작곡 참여</p>
+                                    <p>한혜진 × 기안84 - [겨울 고백]</p>
+                                </div>
+                                <button class="artist-btn" onclick="window.location.href =('https://www.instagram.com/jehwwn/')">아티스트 정보 →</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="artist-item" data-artist="4">
+                        <div class="artist-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/f615347f1c8c1.png" alt="MilliMax">
+                        </div>
+                        <div class="artist-content">
+                            <div class="artist-info">
+                                <div class="artist-name">MilliMax</div>
+                            </div>
+                            <div class="artist-details">
+                                <div class="artist-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">스포티파이 월별 리스너</span>
+                                        <span class="stat-value">62,321명</span>
+                                    </div>
+                                </div>
+                                <div class="artist-additional">
+                                    <p>데뷔곡 [Zombie (feat. DRIP TARKO)] 바이럴 급등</p>
+                                    <p>틱톡 음원 차트 1위</p>
+                                    <p>멜론 TOP 100 진입</p>
+                                </div>
+                                <button class="artist-btn" onclick="window.location.href =('https://www.instagram.com/millimaxlol/')">아티스트 정보 →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services 섹션 -->
+        <section class="candid-widget candid-widget-services candid-section" id="services">
+            <div class="candid-container">
+                <div class="section-header section-header--center">
+                    <div class="title-red">Features</div>
+                    <div class="main-title">아티스트를 위한<br>관리 기능</div>
+                </div>
+
+                <!-- 서비스 그리드 컨테이너 -->
+                <div class="services-grid">
+                    <!-- 정산센터 -->
+                    <div class="service-detail scroll-animate">
+                        <div class="service-detail-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/1b56cdab6c457.png" alt="정산센터">
+                        </div>
+                        <div class="service-detail-content">
+                            <div class="service-detail-title">정산센터</div>
+                            <p class="service-detail-description">모든 정산 내역을 한 곳에,<br/>플랫폼별 재생/정산 세부 내역까지</p>
+                            <button class="btn btn-primary service-detail-btn" onclick="window.location.href='https://app.candidmusic.co.kr'">바로가기 <span class="btn-arrow">→</span></button>
+                        </div>
+                    </div>
+
+                    <!-- 링크센터 -->
+                    <div class="service-detail scroll-animate">
+                        <div class="service-detail-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/63d1320c5f9cc.png" alt="링크센터">
+                        </div>
+                        <div class="service-detail-content">
+                            <div class="service-detail-title">링크센터</div>
+                            <p class="service-detail-description">분산된 음원을 한 곳에,<br/>모든 플랫폼이 하나의 링크로</p>
+                            <button class="btn btn-disabled service-detail-btn" onclick="alert('서비스가 곧 오픈됩니다!')">Coming Soon!</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop 섹션 -->
+        <section class="candid-widget candid-widget-shop candid-section" id="shop">
+            <div class="candid-container">
+                <div class="section-header section-header--left">
+                    <div class="title-red">Shop</div>
+                    <div class="main-title">아티스트의 공간,<br>스튜디오의 완성</div>
+                    <p class="unified-subtitle">아티스트에게는 최적의 음향장비가 필요합니다.<br>캔디드는 엄선된 제품을 제공합니다.</p>
+                </div>
+            </div>
+            
+            <div class="products-grid-wrapper">
+                <div class="products-grid">
+                    <div class="product-card scroll-animate" data-delay="0">
+                        <div class="product-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/7f55361d5e801.png" alt="NEUMANN TLM 103">
+                        </div>
+                        <div class="product-brand">NEUMANN</div>
+                        <div class="product-name">NEUMANN U87 Ai 노이만 콘덴서 마이크</div>
+                        <p class="product-price">가격 문의</p>
+                    </div>
+                    <div class="product-card scroll-animate" data-delay="100">
+                        <div class="product-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/10fc2cf855ac0.png" alt="SHURE SE215">
+                        </div>
+                        <div class="product-brand">SHURE</div>
+                        <div class="product-name">SHURE SE215 Clear 슈어<br>이어폰 클리어</div>
+                        <p class="product-price">163,000원</p>
+                    </div>
+                    <div class="product-card scroll-animate" data-delay="200">
+                        <div class="product-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/b551246d6bd15.png" alt="Genelec 8050BPM">
+                        </div>
+                        <div class="product-brand">Genelec</div>
+                        <div class="product-name">Genelec 8050BPM<br>스튜디오 모니터 스피커</div>
+                        <p class="product-price">3,740,000원</p>
+                    </div>
+                    <div class="product-card scroll-animate" data-delay="300">
+                        <div class="product-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/533ab8347050e.png" alt="Shure SM58">
+                        </div>
+                        <div class="product-brand">SHURE</div>
+                        <div class="product-name">Shure SM58 스튜디오<br>마이크</div>
+                        <p class="product-price">193,000원</p>
+                    </div>
+                    <div class="product-card scroll-animate" data-delay="400">
+                        <div class="product-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/680584ff1b92c.png" alt="Focusrite Scarlett">
+                        </div>
+                        <div class="product-brand">Audient</div>
+                        <div class="product-name">Audient iD14 MK2</div>
+                        <p class="product-price">398,000원</p>
+                    </div>
+                    <div class="product-card scroll-animate" data-delay="500">
+                        <div class="product-image">
+                            <img src="https://cdn.imweb.me/upload/S202201108df6d9a7e8541/df157426697c9.png" alt="FNord Stage 4 88">
+                        </div>
+                        <div class="product-brand">Nord</div>
+                        <div class="product-name">Nord Stage 4 88 노드 스테이지 4</div>
+                        <p class="product-price">7,990,000원</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="candid-container">
+                <button class="shop-cta" onclick="window.location.href =('https://www.candidmusic.co.kr/store')">구매하기 →</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/widget.js"></script>
+</body>
+</html>
